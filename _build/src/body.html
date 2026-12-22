@@ -1,0 +1,313 @@
+<a class="skip" href="#main" data-i18n="skip">Bỏ qua đến nội dung</a>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="#tong-quan" data-goto="overview" aria-label="Vườn sầu riêng — Tổng quan">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 19.5C4.5 11 10 5.5 19.5 4.5 18.5 14 13 19.5 4.5 19.5Z" fill="#DDF5B4"/><path d="M5 19c3.2-5.4 7.4-9 12.4-11.6" stroke="#14572F" stroke-width="1.6" stroke-linecap="round"/><path d="M9.6 14.2c.2-1.5.2-2.8-.1-4M12.6 11.2c.3-1.4.4-2.6.2-3.8" stroke="#14572F" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></svg>
+      </span>
+      <span class="brand__txt"><strong data-i18n="brand.strong">Vườn sầu riêng</strong><small id="brandSmall" data-i18n="brand.small">Sổ chi tiêu</small></span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Màn hình" data-i18n-aria="tabs.aria">
+      <span class="tabs__ind" aria-hidden="true"></span>
+      <button class="tab is-on" role="tab" id="tab-overview" aria-selected="true" aria-controls="view-overview" data-view="overview" type="button" data-i18n="tab.overview">Tổng quan</button>
+      <button class="tab" role="tab" id="tab-analysis" aria-selected="false" aria-controls="view-analysis" tabindex="-1" data-view="analysis" type="button" data-i18n="tab.analysis">Phân tích</button>
+      <button class="tab" role="tab" id="tab-ledger" aria-selected="false" aria-controls="view-ledger" tabindex="-1" data-view="ledger" type="button" data-i18n="tab.ledger">Sổ chi tiết</button>
+    </nav>
+    <div class="topbar__act">
+      <div class="menu-wrap">
+        <button class="pill pill--period" id="periodBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="periodMenu" aria-label="Chọn tháng đang xem">
+          <svg class="period__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+          <span class="pill__v" id="periodTxt">Tháng 11 · 2026</span>
+          <svg class="pill__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="menu" id="periodMenu" role="menu" aria-label="Các tháng trong sổ"></div>
+      </div>
+      <div class="menu-wrap">
+        <button class="pill pill--lang" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Đổi ngôn ngữ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/></svg>
+          <span class="pill__code" id="langCode">VI</span>
+          <svg class="pill__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="menu menu--lang" id="langMenu" role="menu" aria-label="Ngôn ngữ"></div>
+      </div>
+      <button class="btn btn--soft btn--sync" id="btnSync" type="button" aria-label="Đồng bộ & chia sẻ sổ" title="Đồng bộ & chia sẻ sổ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/><path d="M20 20v-4h-4"/></svg><span class="btn__t" data-i18n="sync.btn">Đồng bộ</span><i class="sync__dot" aria-hidden="true"></i></button>
+      <button class="icon-btn" id="btnTheme" type="button" aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+      </button>
+      <button class="btn btn--ghost btn--export" id="btnExport" type="button" aria-label="Tải CSV" title="Tải CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="btn.export">Tải CSV</span></button>
+      <button class="btn btn--ghost btn--import" id="btnImport" type="button" aria-label="Nhập Excel" title="Nhập Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="btn.import">Nhập Excel</span></button>
+      <button class="btn btn--primary btn--add" id="btnAdd" type="button" aria-label="Thêm khoản chi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span class="btn__t" data-i18n="btn.add">Thêm khoản chi</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="ro-bar" id="roBar" role="status" hidden>
+  <div class="ro-bar__in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span id="roTxt"></span>
+    <button type="button" class="ro-bar__btn" id="roSignIn" data-i18n="sync.signInShort" hidden>Đăng nhập</button>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ================= TỔNG QUAN ================= -->
+  <section class="view is-active" id="view-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="-1">
+    <div class="heat">
+      <div class="heat__grid">
+        <article class="heat__card" style="--i:0">
+          <div class="heat__leaves" aria-hidden="true">
+            <svg viewBox="0 0 230 110"><path d="M6 104C10 50 70 14 224 6 214 74 150 104 6 104Z"/><path d="M8 102C60 70 130 40 210 12"/></svg>
+            <svg viewBox="0 0 180 90"><path d="M4 86C8 38 60 10 176 6 166 62 118 88 4 86Z"/></svg>
+            <svg viewBox="0 0 150 74"><path d="M4 70C8 32 50 8 146 4 136 52 96 72 4 70Z"/></svg>
+          </div>
+          <div class="heat__top">
+            <span class="heat__label"><i aria-hidden="true"></i><span id="heroLabel" data-i18n="hero.label">Tổng chi tháng 11 · 2026</span></span>
+            <a class="heat__rec" href="#so-chi-tiet" id="heroLink" data-goto="ledger"><span id="heroLinkTxt">Xem 63 khoản chi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+          <div class="heat__num" id="heroNum" aria-live="polite"><span id="heroVal"></span><span class="unit" aria-hidden="true">đ</span></div>
+          <p class="heat__words" id="heroWords"></p>
+          <div class="heat__spark">
+            <svg id="heroSpark" viewBox="0 0 520 70" role="img" aria-label="Chi lũy kế theo ngày trong tháng 11"></svg>
+            <div class="heat__spark-cap"><small data-i18n="hero.cap">Đợt mua lớn nhất</small><strong id="heroCap"></strong></div>
+          </div>
+        </article>
+        <div class="hl" id="hlGrid"></div>
+      </div>
+    </div>
+
+    <section class="sec" aria-labelledby="weekH2">
+      <div class="sec__head">
+        <div>
+          <h2 id="weekH2" data-i18n="week.h2">Nhịp chi theo tuần</h2>
+          <p id="weekP" data-i18n="week.p">So sánh bốn tuần để biết tuần nào nặng nhất. Đổi cách xem để thấy phân bón &amp; thuốc rơi vào tuần nào.</p>
+        </div>
+      </div>
+      <div class="an-grid">
+        <article class="panel" style="--i:1">
+          <div class="panel__head">
+            <div><h3 data-i18n="week.h3">Tổng chi từng tuần</h3><p id="weekSub"></p></div>
+            <div class="seg" id="weekSeg" role="group" aria-label="Cách xem tuần" data-i18n-aria="week.segAria">
+              <button type="button" data-mode="A" class="is-on" aria-pressed="true" data-i18n="week.modeA">Như bảng gốc</button>
+              <button type="button" data-mode="B" aria-pressed="false" data-i18n="week.modeB">Gồm phân thuốc</button>
+            </div>
+          </div>
+          <div id="weekChartWrap"></div>
+          <div class="week-legend" id="weekLegend"></div>
+        </article>
+        <article class="panel" style="--i:2">
+          <div class="panel__head">
+            <div><h3 id="topH3" data-i18n="top.h3">Khoản chi lớn nhất</h3><p id="topSub" data-i18n="top.p">Gộp các lần mua cùng tên, xếp theo tổng tiền.</p></div>
+          </div>
+          <div class="top-list" id="topList"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="calH2">
+      <div class="sec__head">
+        <div>
+          <h2 id="calH2">Lịch chi tiêu tháng 11</h2>
+          <p id="calP" data-i18n="cal.p">Mỗi ô là một ngày. Màu càng đậm, ngày đó chi càng nhiều. Bấm vào một ngày để xem các khoản của ngày đó.</p>
+        </div>
+      </div>
+      <article class="panel" style="--i:3">
+        <div class="cal" id="calGrid" role="list" aria-label="Lịch chi tiêu tháng 11 năm 2026"></div>
+        <div class="cal-detail" id="calDetail" aria-live="polite"></div>
+        <div class="cal-legend" id="calLegend" aria-hidden="true"></div>
+      </article>
+    </section>
+  </section>
+
+  <!-- ================= PHÂN TÍCH ================= -->
+  <section class="view" id="view-analysis" role="tabpanel" aria-labelledby="tab-analysis" tabindex="-1" hidden>
+    <div class="sec" style="padding-top:26px">
+      <div class="sec__head">
+        <div>
+          <h2 id="anH2" data-i18n="an.h2">Phân tích chi tiêu</h2>
+          <p id="anP"></p>
+        </div>
+      </div>
+      <div class="kpis" id="kpiRow"></div>
+
+      <div class="an-grid">
+        <article class="panel" style="--i:1">
+          <div class="panel__head">
+            <div><h3 id="catH3" data-i18n="cat.h3">Chi theo hạng mục</h3><p id="catP" data-i18n="cat.p">Bấm vào một hạng mục để xem các khoản bên trong.</p></div>
+          </div>
+          <div class="cat-list" id="catList"></div>
+        </article>
+        <article class="panel" style="--i:2">
+          <div class="panel__head">
+            <div><h3 id="donutH3" data-i18n="donut.h3">Cơ cấu tổng chi</h3><p id="donutSub"></p></div>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut" id="donut"><svg viewBox="0 0 184 184" id="donutSvg" role="img" aria-label="Biểu đồ tròn cơ cấu chi theo hạng mục"></svg><div class="donut__mid" id="donutMid"></div></div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="an-grid">
+        <article class="panel" style="--i:3">
+          <div class="panel__head">
+            <div><h3 id="top10H3" data-i18n="top.h3b">Top 10 khoản chi lớn nhất</h3><p id="top10Sub" data-i18n="top.p10">Các lần mua cùng tên được gộp lại, xếp theo tổng tiền trong tháng.</p></div>
+          </div>
+          <div class="top-list" id="top10List"></div>
+        </article>
+        <article class="panel" style="--i:4">
+          <div class="panel__head">
+            <div><h3 id="structH3">Cấu trúc theo bảng Tổng tiền</h3><p id="structSub"></p></div>
+          </div>
+          <div class="struct-bar" id="structBar" aria-hidden="true"></div>
+          <div class="struct" id="structList"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SỔ CHI TIẾT ================= -->
+  <section class="view" id="view-ledger" role="tabpanel" aria-labelledby="tab-ledger" tabindex="-1" hidden>
+    <div class="sec ledger">
+      <div class="sec__head">
+        <div>
+          <h2 id="ledgerH2" data-i18n="led.h2">Sổ chi tiết</h2>
+          <p id="ledgerSub"></p>
+        </div>
+        <button class="btn btn--soft" id="btnReset" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span id="btnResetTxt" data-i18n="reset.btn">Khôi phục số liệu gốc</span></button>
+      </div>
+      <div class="ledger__bar">
+        <div class="search" id="searchBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="q" type="search" placeholder="Tìm khoản chi, ghi chú…" aria-label="Tìm khoản chi" data-i18n-ph="search.ph" data-i18n-aria="search.aria" autocomplete="off" enterkeyhint="search">
+          <button class="search__x" id="qClear" type="button" aria-label="Xoá từ khoá tìm kiếm" data-i18n-aria="search.clear"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Lọc theo hạng mục" data-i18n-aria="chips.aria"></div>
+      </div>
+      <p class="ledger__tip" id="ledgerTip" data-i18n="led.subTip">Lọc theo hạng mục hoặc tìm theo tên, ghi chú.</p>
+      <div class="ledger__sum" id="ledgerSum" aria-live="polite"></div>
+      <div id="ledgerList"></div>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="fab" type="button" aria-label="Thêm khoản chi" data-i18n-aria="btn.add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+
+<!-- Dialog thêm khoản chi -->
+<dialog id="dlgAdd" aria-labelledby="dlgAddTitle">
+  <form class="modal" id="fAdd" novalidate>
+    <div class="modal__head">
+      <div><h3 id="dlgAddTitle" data-i18n="add.title">Thêm khoản chi</h3><p id="addP"></p></div>
+      <button type="button" class="modal__x" data-close aria-label="Đóng" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="modal__body">
+      <div class="form">
+        <div class="field">
+          <label for="fDate" data-i18n="f.date">Ngày</label>
+          <input id="fDate" name="date" type="date" required>
+          <p class="field__err" id="errDate"></p>
+        </div>
+        <div class="field">
+          <label for="fCat" data-i18n="f.cat">Hạng mục</label>
+          <select id="fCat" name="cat"></select>
+        </div>
+        <div class="field field--full">
+          <label for="fName"><span data-i18n="f.name">Khoản chi</span> <small data-i18n="f.required">bắt buộc</small></label>
+          <input id="fName" name="name" type="text" placeholder="Ví dụ: Thuốc trị nấm, công làm cỏ…" data-i18n-ph="f.namePh" maxlength="90" autocomplete="off">
+          <p class="field__err" id="errName" data-i18n="f.nameErr">Nhập tên khoản chi.</p>
+        </div>
+        <div class="field">
+          <label for="fQty"><span data-i18n="f.qty">Số lượng</span> <small data-i18n="f.optional">không bắt buộc</small></label>
+          <input id="fQty" name="qty" type="text" inputmode="decimal" placeholder="—" autocomplete="off">
+          <p class="field__err" id="errQty" data-i18n="f.qtyErr">Số lượng phải lớn hơn 0.</p>
+        </div>
+        <div class="field">
+          <label for="fPrice"><span data-i18n="f.price">Đơn giá</span> <small data-i18n="f.optional">không bắt buộc</small></label>
+          <div class="money-in"><input id="fPrice" name="price" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span>đ</span></div>
+          <p class="field__err" id="errPrice" data-i18n="f.priceErr">Đơn giá không hợp lệ.</p>
+        </div>
+        <div class="field field--full">
+          <label for="fAmount"><span data-i18n="f.amount">Thành tiền</span> <small data-i18n="f.amountHint">tự tính = số lượng × đơn giá, hoặc tự nhập</small></label>
+          <div class="money-in"><input id="fAmount" name="amount" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span>đ</span></div>
+          <p class="field__err" id="errAmount" data-i18n="f.amountErr">Nhập số tiền lớn hơn 0.</p>
+        </div>
+        <div class="preview"><small id="pvLabel"></small><strong id="pvVal">0 đ</strong></div>
+        <div class="field field--full">
+          <label for="fNote"><span data-i18n="f.note">Ghi chú</span> <small data-i18n="f.optional">không bắt buộc</small></label>
+          <textarea id="fNote" name="note" rows="2" maxlength="200" placeholder="Ví dụ: Đại lý Phương Hà Lâm, trả tiền mặt…" data-i18n-ph="f.notePh"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-close data-i18n="f.cancel">Huỷ</button>
+      <button type="submit" class="btn btn--primary btn--lg" id="fSave" data-i18n="f.save">Lưu khoản chi</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Dialog xác nhận xoá khoản -->
+<dialog id="dlgOk" aria-labelledby="dlgOkTitle">
+  <div class="modal modal--s">
+    <div class="modal__head">
+      <div><h3 id="dlgOkTitle" data-i18n="ok.title">Xoá khoản chi?</h3><p id="dlgOkTxt"></p></div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-close id="dlgOkNo" data-i18n="ok.keep">Giữ lại</button>
+      <button type="button" class="btn btn--danger" id="dlgOkYes" data-i18n="ok.yes">Xoá khoản này</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Dialog xác nhận xoá tháng -->
+<dialog id="dlgDelMonth" aria-labelledby="dlgDelTitle">
+  <div class="modal modal--s">
+    <div class="modal__head">
+      <div><h3 id="dlgDelTitle"></h3><p id="dlgDelTxt"></p></div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-close id="dlgDelNo" data-i18n="delMonth.keep">Giữ lại</button>
+      <button type="button" class="btn btn--danger" id="dlgDelYes" data-i18n="delMonth.yes">Xoá tháng này</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Dialog nhập Excel -->
+<dialog id="dlgImp" aria-labelledby="dlgImpTitle">
+  <div class="modal modal--xl">
+    <div class="modal__head">
+      <div><h3 id="dlgImpTitle" data-i18n="imp.title">Nhập dữ liệu từ Excel</h3><p data-i18n="imp.p">Chọn tệp .xlsx của vườn (mẫu bảng công theo tuần hoặc bảng chi tiêu phẳng). Tệp được đọc ngay trên thiết bị, không gửi lên mạng.</p></div>
+      <button type="button" class="modal__x" data-close aria-label="Đóng" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="modal__body">
+      <div class="imp-steps" id="impSteps" aria-hidden="true"><span class="is-on" data-i18n="imp.s1">Chọn tệp</span><span data-i18n="imp.s2">Xem trước</span><span data-i18n="imp.s3">Lưu vào sổ</span></div>
+      <div id="impBody" aria-live="polite"></div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" id="impCancel" data-close data-i18n="imp.cancel">Huỷ</button>
+      <button type="button" class="btn btn--primary btn--lg" id="impSave" data-i18n="imp.save" hidden>Nhập vào sổ</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Dialog đồng bộ & chia sẻ -->
+<dialog id="dlgSync" aria-labelledby="dlgSyncTitle">
+  <div class="modal modal--s">
+    <div class="modal__head">
+      <div><h3 id="dlgSyncTitle" data-i18n="sync.dlgTitle">Đồng bộ &amp; chia sẻ</h3><p data-i18n="sync.dlgP">Mọi người mở cùng đường link sẽ thấy cùng một sổ và cập nhật ngay khi có thay đổi. Chỉ tài khoản được cấp quyền mới sửa được.</p></div>
+      <button type="button" class="modal__x" data-close aria-label="Đóng" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="modal__body">
+      <div id="syncBody" aria-live="polite"></div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-close data-i18n="close">Đóng</button>
+      <button type="button" class="btn btn--soft" id="syncCopy" data-i18n="sync.copy">Sao chép liên kết</button>
+      <button type="button" class="btn btn--primary" id="syncSignIn" data-i18n="sync.signIn">Đăng nhập bằng Google</button>
+      <button type="button" class="btn btn--ghost" id="syncSignOut" data-i18n="sync.signOut" hidden>Đăng xuất</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAct" hidden></button></div>

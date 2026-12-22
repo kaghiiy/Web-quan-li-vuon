@@ -1,0 +1,165 @@
+/* ============ 17. BỔ SUNG: thanh cấu trúc, thẻ rộng, chi tiết ngày ============ */
+.struct-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;margin:2px 0 16px;background:var(--line-2)}
+.struct-bar i{display:block;height:100%;border-radius:4px;transition:filter .2s}
+.struct-bar i:hover{filter:brightness(1.1)}
+.cal-legend span{margin-right:2px}
+.cal-legend i{border:1px solid rgba(var(--shadow-rgb),.06)}
+
+.hl-card--wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:18px;flex-wrap:wrap}
+.hl-card--wide .hl-card__body{flex:1 1 220px;min-width:0}
+.hl-card--wide .hl-card__v{margin-top:4px}
+.hl-card--wide .hl-card__dates{display:flex;gap:8px;flex-wrap:wrap}
+.hl-card--wide .hl-card__dates span{display:inline-flex;flex-direction:column;align-items:flex-start;background:var(--card-3);border:1px solid var(--line);border-radius:12px;padding:7px 12px;line-height:1.2;font-size:12px;color:var(--muted);font-weight:550}
+.hl-card--wide .hl-card__dates b{font-size:14px;color:var(--leaf-700);font-weight:650;font-variant-numeric:tabular-nums lining-nums}
+html[data-theme="dark"] .hl-card--wide .hl-card__dates b{color:var(--champagne)}
+.hl-card--wide .hl-card__dates span.is-est{border-style:dashed}
+
+.heat__card{--spark-cap:104px;min-width:0}
+.heat__spark svg{width:0;flex:1 1 0;min-width:0}
+.heat__spark{min-width:0}
+.heat__spark-cap{min-width:0}
+
+/* ---- Chi tiết ngày (bấm vào ô lịch) ---- */
+.cal-detail{margin-top:16px;border-radius:16px;background:var(--grad-accent);border:1px solid var(--accent-bd);padding:14px 16px 14px;display:none;animation:riseIn .35s var(--ease) both}
+.cal-detail.is-show{display:block}
+.cal-detail__h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cal-detail__h b{font-size:15.5px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
+.cal-detail__h strong{font-size:17px;font-weight:650;color:var(--gold);font-variant-numeric:tabular-nums lining-nums}
+html[data-theme="dark"] .cal-detail__h strong{color:var(--champagne)}
+.cal-detail__h small{font-size:12.5px;color:var(--muted);font-weight:550;margin-left:8px}
+.cal-detail__cats{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.cal-detail__cats span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 8px}
+.cal-detail__cats i{width:8px;height:8px;border-radius:50%;background:var(--tone)}
+.cal-detail__items{display:flex;flex-direction:column;gap:2px}
+.cal-detail__items div{display:flex;align-items:baseline;gap:10px;font-size:13.5px;padding:3px 0}
+.cal-detail__items span{flex:1 1 auto;min-width:0;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-detail__items em{font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.cal-detail__items b{font-weight:650;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.cal-detail__more{font-size:12.5px;color:var(--muted);margin-top:4px}
+.cal-detail__x{margin-left:auto;font-size:12.5px;font-weight:650;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* ============ 18. CHỈNH NHỎ ============ */
+html{overflow-x:clip}
+@media (max-width:900px) and (min-width:761px){
+  .btn--export span{display:none}
+  .btn--export{width:42px;padding:0}
+  .btn--import span{display:none}
+  .btn--import{width:42px;padding:0}
+  .pill__v{display:none}
+  .pill{padding:0 12px 0 13px}
+}
+@media (max-width:760px){
+  .cal__tip{display:none}
+  .cal__cell--off{min-height:50px}
+}
+
+/* ============ 19. THANH TRÊN LINH HOẠT THEO BỀ RỘNG + NÚT GIAO DIỆN ============ */
+.topbar{height:auto}
+.topbar__in{height:auto;padding-top:13px;padding-bottom:13px}
+.pill--period .pill__v{max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.pill--lang .pill__code{min-width:20px;text-align:center}
+#btnTheme .ico-sun,#btnTheme .ico-moon{width:19px;height:19px}
+html[data-theme="light"] #btnTheme .ico-sun{display:none}
+html[data-theme="dark"] #btnTheme .ico-moon{display:none}
+html[data-theme="dark"] #btnTheme{color:var(--champagne)}
+.menu--lang{min-width:196px}
+@media (max-width:1300px){
+  .btn--import span,.btn--export span{display:none}
+  .btn--import,.btn--export{width:42px;padding:0}
+}
+@media (max-width:1100px){
+  .topbar__in{flex-wrap:wrap;row-gap:6px;padding-top:8px;padding-bottom:8px;gap:10px;justify-content:flex-start}
+  .brand__txt small{display:none}
+  .tabs{margin-left:0;order:5;flex:1 1 100%;width:100%}
+  .tab{flex:1;text-align:center}
+  .topbar__act{margin-left:auto}
+}
+@media (max-width:760px){
+  .topbar__in{padding-top:6px;padding-bottom:6px;gap:8px}
+  .pill--period{width:38px;height:38px;padding:0;justify-content:center}
+  .pill--period .period__ico{display:block}
+  .pill--period .pill__v{display:none}
+  .pill--period .pill__caret{display:none}
+  .pill--lang{padding:0 10px;height:38px}
+  .pill--lang .pill__caret{display:none}
+  .menu{max-height:min(72vh,440px)}
+}
+@media (max-width:480px){
+  .brand__txt{display:none}
+  .menu{right:auto;left:0;transform-origin:top left}
+  .menu--lang{right:0;left:auto;transform-origin:top right}
+}
+
+/* ============ 20. BỔ SUNG CHO BẢN v2 ============ */
+/* cột tuần: nhãn số nằm phía trên cột nên thanh không được cắt */
+.wk__bar{overflow:visible}
+.wk__bar::after{border-radius:14px 14px 0 0}
+.wk__bar--stack::after{border-radius:14px 14px 0 0}
+.week-chart--n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.week-legend__note{flex:1 1 100%;color:var(--muted);font-size:12.5px}
+.week-legend__tot{margin-left:auto;color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+/* cột nhỏ trong thẻ "Ngày chi nhiều nhất" / "Tuần nặng nhất": mọc từ đáy lên */
+@keyframes growUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.hl-card__spark i{height:var(--h);transform-origin:bottom;animation:growUp .9s var(--ease-spring) both;animation-delay:calc(.5s + var(--d,0) * 90ms)}
+/* dòng gợi ý lọc trong Sổ chi tiết */
+.ledger__tip{font-size:12.5px;color:var(--muted);margin:-4px 0 10px;padding:0 4px}
+/* danh sách ngôn ngữ trong menu */
+.menu--lang .menu__item[data-lang]{padding:10px 10px}
+.menu--lang .menu__item .menu__t b{font-size:14.5px}
+.menu--lang .menu__item[data-lang]{gap:6px}
+.menu--lang .menu__item[data-lang] .menu__chk{margin-left:auto}
+@media (max-width:760px){
+  .week-chart{height:210px;gap:8px;padding-top:30px}
+  .week-chart__grid{top:30px;bottom:40px}
+  .wk__val{font-size:11.5px;padding:4px 8px}
+  .week-legend__tot{margin-left:0}
+}
+@media print{
+  .menu,.pill--period,.pill--lang,#btnTheme,.btn--import,#btnExport,.fab{display:none !important}
+}
+
+/* ============ 21. THANH TRÊN GỌN LẠI (đủ 6 điều khiển trên một hàng) ============ */
+.topbar__in{gap:12px}
+.topbar .tab{padding:8px 16px}
+.btn--export span,.btn--import span{display:none}
+.btn--export,.btn--import{width:42px;padding:0}
+@media (min-width:1700px){
+  .btn--export span,.btn--import span{display:inline}
+  .btn--export,.btn--import{width:auto;padding:0 15px 0 13px}
+}
+@media (max-width:760px){
+  .btn--import{width:38px;height:38px}
+}
+
+/* ============ 22. MÀN HÌNH NHỎ ============ */
+/* điện thoại hẹp (~320–400px): chữ số hero vừa khung, biểu đồ lũy kế xuống dòng thay vì bị cắt */
+@media (max-width:520px){
+  .heat{padding-top:16px}
+  .heat__grid{gap:12px}
+  .heat__card{min-height:0;padding:22px 18px 18px;border-radius:24px}
+  .heat__num{font-size:clamp(34px,10.8vw,48px);margin-top:16px;gap:4px}
+  .heat__num .unit{font-size:17px;margin-left:4px}
+  .heat__words{font-size:13.5px;gap:4px 14px;margin-top:10px}
+  .heat__words .sep{display:none}
+  .heat__spark{flex-wrap:wrap;row-gap:8px;padding-top:14px}
+  .heat__spark svg{flex:1 1 100%;height:54px}
+  .heat__spark-cap{flex:1 1 100%;text-align:left;padding-bottom:0}
+  .heat__spark-cap small,.heat__spark-cap strong{display:inline}
+  .heat__spark-cap strong{margin-left:6px;font-size:14px}
+  .hl{gap:12px}
+  .hl-card{padding:16px 16px 14px}
+}
+@media (max-width:360px){
+  .topbar__in{gap:6px}
+  .topbar__act{gap:6px}
+  .topbar .tab{padding:8px 10px}
+  .topbar .icon-btn{width:36px;height:36px}
+}
+
+/* ============ 23. THẺ "HẠNG MỤC CHI NHIỀU NHẤT" Ở GIAO DIỆN TỐI ============ */
+/* --champagne-2 bị dùng làm màu nền tối trong giao diện tối nên tiêu đề hạng mục bị chìm; đổi sang màu kem sáng */
+html[data-theme="dark"] .hl-card--accent .hl-card__v{color:#F6E8CC}
+html[data-theme="dark"] .hl-card--accent .hl-card__s{color:#C5D2CA}
+html[data-theme="dark"] .hl-card--accent .hl-card__k{color:#E0BC84}
+html[data-theme="dark"] .hl-card--accent .hl-card__k svg{color:#E0BC84}
+html[data-theme="dark"] .hl-card--accent .hl-card__v small{color:#D2A665}
