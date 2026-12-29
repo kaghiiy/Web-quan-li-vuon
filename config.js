@@ -11,10 +11,10 @@ window.FONTS_KIT = "";   /* Mã bộ chữ Adobe Fonts (Neue Haas Grotesk) — v
 ---------------------------------------------------------------------------- */
 window.SYNC_CONFIG = {
   firebase: {
-    apiKey: "",                        /* ví dụ: "AIzaSyCvE2nml4aqrk0G4tfiM35WvkB1PxB_fA8" — trong Firebase Console: ⚙ Project settings → General → Your apps → SDK setup */
-    authDomain: "",                    /* ví dụ: "web-quan-li-vuon-d9203.firebaseapp.com" */
-    projectId: "",                     /* ví dụ: "web-quan-li-vuon-d9203" */
-    appId: ""                          /* ví dụ: "1:252465312857:web:faf7407be9c22f0fdd2d48" */
+    apiKey: "",                        /* ví dụ: "AIzaSyAPrxehj_rD43jEDDHASZ__5LbwpvHL_zM" — trong Firebase Console: ⚙ Project settings → General → Your apps → SDK setup */
+    authDomain: "",                    /* ví dụ: "web-quan-li-vuon-9dyl6yp8y.firebaseapp.com" */
+    projectId: "",                     /* ví dụ: "web-quan-li-vuon-9dyl6yp8y" */
+    appId: ""                          /* ví dụ: "1:943080965773:web:3b8bfa94e75c145b3e84c4" */
   },
 
   /* Tên sổ (một dòng, không dấu, chỉ chữ/số/gạch). Mọi tệp trên cùng một Firebase project
