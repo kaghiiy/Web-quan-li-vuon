@@ -409,7 +409,7 @@ function fromLine(el, st, f) {
   var cnt = { base: 0, custom: 0 };
   if (st) { cnt.base = st.base.length - st.del.length; cnt.custom = st.custom.length; }
   var bPart = st && st.isBaseData ? t('led.subFrom', { b: cnt.base }) : t('led.subImported', { b: cnt.base, f: f });
-  var cPart = cnt.custom ? t('led.subCustom', { c: cnt.custom }) : '';
+  var cPart = cnt.custom ? t(syncIsCloud() ? 'led.subCustomCloud' : 'led.subCustom', { c: cnt.custom }) : '';
   el.textContent = t('led.sub', { n: countMonth(st), month: mParams(MONTH.key).month, from: bPart, custom: cPart });
 }
 function renderLedger() {
@@ -492,8 +492,6 @@ function renderPeriodMenu() {
   var pv = $('#periodTxt'); if (pv) pv.textContent = monLabel(MONTH.key);
   var bs = $('#brandSmall'); if (bs) bs.textContent = t('nItems', { n: C.count }) + ' · ' + fmtTr(C.total);
   var pb = $('#periodBtn'); if (pb) pb.setAttribute('aria-label', t('period.btn') + ': ' + monLabel(MONTH.key));
-  var ib = $('#btnImport'); if (ib) { ib.setAttribute('aria-label', t('btn.import')); ib.setAttribute('title', t('btn.import')); }
-  var eb = $('#btnExport'); if (eb) { eb.setAttribute('aria-label', t('btn.export') + ' — ' + monLabel(MONTH.key)); eb.setAttribute('title', t('btn.export') + ' — ' + monLabel(MONTH.key)); }
 }
 
 /* ---------- Cập nhật phần tĩnh theo ngôn ngữ/tháng (gọi sau applyI18n) ---------- */

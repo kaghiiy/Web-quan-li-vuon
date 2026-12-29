@@ -53,6 +53,7 @@ function applyLang(l, opts) {
   applyI18n(document);
   renderLangMenu();
   updateThemeBtn();
+  if (typeof syncOnLang === 'function') syncOnLang();
   fillCats();
   animateNum.cur = null;
   refresh({ animate: false });
@@ -160,6 +161,7 @@ function findBaseItem(id) {
   return out;
 }
 function openItemDialog(id) {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   var f = $('#fAdd'), it = null, P = mParams(MONTH.key);
   if (id) { it = findItem(id); if (!it) return; }
   f.reset();
@@ -168,7 +170,7 @@ function openItemDialog(id) {
   pendingSrcId = it && it.src !== 'custom' ? id : null;
   prepAddDialog();
   $('#dlgAddTitle').textContent = t(it ? 'edit.title' : 'add.title');
-  var ap = $('#addP'); if (ap) ap.textContent = t(it ? 'edit.p' : 'add.p', { m: P.m, mon: P.mon, month: P.month });
+  var ap = $('#addP'); if (ap) ap.textContent = t(it ? (syncIsCloud() ? 'edit.pCloud' : 'edit.p') : (syncIsCloud() ? 'add.pCloud' : 'add.p'), { m: P.m, mon: P.mon, month: P.month });
   $('#fSave').textContent = t(it ? 'edit.save' : 'f.save');
   if (it) {
     $('#fDate').value = it.date;
@@ -213,6 +215,7 @@ function updatePreview() {
 }
 function submitAdd(ev) {
   if (ev) ev.preventDefault();
+  if (roBlocked()) { closeDlg($('#dlgAdd')); toast(t('ro.bar')); return; }
   clearErrors();
   var date = $('#fDate').value, cat = $('#fCat').value, name = $('#fName').value.trim();
   var qs = $('#fQty').value.trim(), q = parseQty(qs), p = parseMoney($('#fPrice').value), amt = parseMoney($('#fAmount').value);
@@ -276,6 +279,7 @@ function submitAdd(ev) {
 /* ---------- Xoá khoản & hoàn tác ---------- */
 var pendingDel = null;
 function askDelete(id) {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   var st = monthState(MONTH.key), it = null;
   if (st) st.custom.forEach(function (x) { if (x.id === id) it = x; });
   if (!it) return;
@@ -285,6 +289,7 @@ function askDelete(id) {
 }
 function doDelete() {
   if (!pendingDel) return;
+  if (roBlocked()) { pendingDel = null; closeDlg($('#dlgOk')); toast(t('ro.bar')); return; }
   var id = pendingDel, snap = cloneMonths();
   var rec = store.months[MONTH.key];
   if (rec && Array.isArray(rec.custom)) rec.custom = rec.custom.filter(function (x) { return x.id !== id; });
@@ -296,6 +301,7 @@ function doDelete() {
 
 /* ---------- Khôi phục số liệu gốc của tháng đang xem ---------- */
 function resetMonth() {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   var key = MONTH.key, snap = cloneMonths(), rec = store.months[key];
   if (key === BASE_MONTH) {
     delete store.months[key];                                   /* bỏ khoản thêm, khoản đã xoá và cả bản nhập đè (nếu có) */
@@ -310,14 +316,16 @@ function resetMonth() {
 /* ---------- Xoá một tháng khỏi sổ ---------- */
 var pendingDelMonth = null;
 function askDelMonth(key) {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   if (!key || key === BASE_MONTH || !hasMonth(key)) return;
   var tot = monthItemsTotal(key);
   pendingDelMonth = key;
   $('#dlgDelTitle').textContent = t('delMonth.title', { month: monWord(key) });
-  $('#dlgDelTxt').textContent = t('delMonth.txt', { n: tot.count, amt: fmtD(tot.total) });
+  $('#dlgDelTxt').textContent = t(syncIsCloud() ? 'delMonth.txtCloud' : 'delMonth.txt', { n: tot.count, amt: fmtD(tot.total) });
   openDlg('#dlgDelMonth');
 }
 function doDelMonth() {
+  if (roBlocked()) { pendingDelMonth = null; closeDlg($('#dlgDelMonth')); toast(t('ro.bar')); return; }
   var key = pendingDelMonth; pendingDelMonth = null;
   closeDlg($('#dlgDelMonth'));
   if (!key || key === BASE_MONTH) return;
@@ -435,6 +443,7 @@ function renderImport() {
   body.innerHTML = html2;
 }
 function openImport() {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   impState = { res: null, key: null, file: '', busy: false, err: null };
   renderImport();
   openDlg('#dlgImp');
@@ -455,6 +464,7 @@ function handleImportFile(file) {
   });
 }
 function saveImport() {
+  if (roBlocked()) { closeDlg($('#dlgImp')); toast(t('ro.bar')); return; }
   var res = impState.res; if (!res || impState.busy) return;
   var m = null; res.months.forEach(function (x) { if (x.key === impState.key) m = x; });
   if (!m) return;
@@ -611,7 +621,8 @@ function bindEvents() {
   $('#btnReset').addEventListener('click', resetMonth);
 
   /* nhập Excel */
-  $('#btnImport').addEventListener('click', openImport);
+  var bImp = $('#btnImport'); if (bImp) bImp.addEventListener('click', openImport);
+  var bExp = $('#btnExport'); if (bExp) bExp.addEventListener('click', exportCSV);
   $('#dlgImp').addEventListener('change', function (e) { if (e.target && e.target.id === 'impFile') handleImportFile(e.target.files && e.target.files[0]); });
   $('#dlgImp').addEventListener('click', function (e) {
     if (e.target.closest('[data-imp-clear]')) { impState = { res: null, key: null, file: '', busy: false, err: null }; renderImport(); return; }
@@ -654,7 +665,6 @@ function bindEvents() {
   $('#toastAct').addEventListener('click', function () { if (toastCb) { var cb = toastCb; toastCb = null; cb(); } });
 
   /* xuất CSV */
-  $('#btnExport').addEventListener('click', exportCSV);
 }
 
 function canHover(el) { try { return window.matchMedia('(hover: hover)').matches; } catch (e) { return true; } }

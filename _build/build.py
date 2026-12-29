@@ -13,13 +13,14 @@ def read(p):
 
 head = read(os.path.join(SRC, 'head.html'))
 body = read(os.path.join(SRC, 'body.html'))
-css = '\n'.join(read(os.path.join(SRC, n)) for n in ['style-base.css', 'style-hero.css', 'style-analysis.css', 'style-ledger.css', 'style-patch.css'])
+css = '\n'.join(read(os.path.join(SRC, n)) for n in ['style-base.css', 'style-hero.css', 'style-analysis.css', 'style-ledger.css', 'style-patch.css', 'style-sync.css'])
 i18n = read(os.path.join(SRC, 'app-i18n.js'))
 xl = read(os.path.join(SRC, 'xlsx-lite.js'))
 core = read(os.path.join(SRC, 'app-core.js'))
 ui = read(os.path.join(SRC, 'app-ui.js'))
 imp = read(os.path.join(SRC, 'app-import.js'))
 ev = read(os.path.join(SRC, 'app-events.js'))
+sy = read(os.path.join(SRC, 'app-sync.js'))
 
 b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode('ascii')
 css = css.replace('__INTER_LATIN__', b64(os.path.join(FONTS, 'inter-latin.woff2')))
@@ -33,7 +34,7 @@ data_js = data_js.replace('</', '<\\/')
 
 html = head + '\n<body class="is-booting">\n' + body + '\n' + \
        '<script>\n' + data_js + '\n</script>\n' + \
-       '<script>\n' + i18n + '\n' + xl + '\n' + core + '\n' + ui + '\n' + imp + '\n' + ev + '\n</script>\n' + \
+       '<script>\n' + i18n + '\n' + xl + '\n' + core + '\n' + ui + '\n' + imp + '\n' + ev + '\n' + sy + '\n</script>\n' + \
        '</body>\n</html>\n'
 
 # chen <style> ngay truoc </head>

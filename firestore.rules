@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// firestore.rules — quy tắc bảo mật Firestore cho "Sổ chi tiêu vườn sầu riêng".
+// Dán toàn bộ tệp này vào Firebase Console → Firestore Database → tab Rules → Publish.
+//
+// Ý nghĩa:
+//   - Ai có link trang web cũng ĐỌC được số liệu của sổ (ledgerId bên dưới).
+//   - Chỉ tài khoản Google có email nằm trong danh sách bên dưới mới được GHI (thêm/sửa/xoá).
+//   - Nhớ thêm cùng các email đó vào mục editors trong config.js.
+//   - Nếu đổi ledgerId trong config.js thì đổi luôn tên ở đây (hoặc thay bằng tên của bạn).
+//   - Muốn chặn cả việc xem (chỉ người đăng nhập mới đọc được) thì sửa dòng "allow read" thành:
+//       allow read: if isEditor();
+//     rồi Publish và thêm email vào danh sách.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isEditor() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+             'ten.ban@gmail.com'        // ← thay bằng email Google của người được sửa (mỗi email một dòng, có dấu phẩy)
+           ];
+    }
+
+    // Sổ chung: ledgers/{ledgerId}/months/{YYYY-MM}
+    match /ledgers/{ledgerId} {
+      // Cho phép đọc tài liệu con "months" của mọi sổ (hoặc giới hạn: if ledgerId == 'vuon-sau-rieng' && ...)
+      match /months/{month} {
+        allow read: if true;
+        allow write: if isEditor() && month.matches('^[0-9]{4}-[0-9]{2}$');
+      }
+    }
+
+    // Không cho đọc/ghi bất cứ thứ gì khác trong Firestore này.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -12,6 +12,10 @@ srv = socketserver.TCPServer(('127.0.0.1', 0), Handler); port = srv.server_addre
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = 'http://127.0.0.1:%d/index.html' % port
 PASS = [0]; FAIL = []
+
+def open_imp(pg, wait=400):
+    pg.click('#periodBtn'); pg.wait_for_timeout(350)
+    pg.click('#menuImport'); pg.wait_for_timeout(wait)
 def check(name, cond, extra=''):
     if cond: PASS[0] += 1; print('  ok  ', name)
     else: FAIL.append(name + ' ' + str(extra)); print('  FAIL', name, str(extra)[:300])
@@ -57,7 +61,7 @@ with sync_playwright() as p:
     pg.reload(wait_until='load'); pg.wait_for_timeout(800)
     check('file:// persists theme', pg.evaluate('document.documentElement.getAttribute("data-theme")') == 'dark')
     # import on file://
-    pg.click('#btnImport'); pg.wait_for_timeout(300)
+    open_imp(pg, 300)
     pg.set_input_files('#impFile', '/tmp/flat_oct.xlsx'); pg.wait_for_timeout(900)
     txt = pg.inner_text('#impBody')
     check('file:// import preview oct', '23,1 tr' in txt, txt[:200])
@@ -88,7 +92,7 @@ with sync_playwright() as p:
     check('no-LS: hero renders', re.sub(r'[^\d]','', pg.inner_text('#heroVal')) == '465863000', pg.inner_text('#heroVal'))
     pg.click('#btnTheme'); pg.wait_for_timeout(400)
     check('no-LS: theme toggles in memory', pg.evaluate('document.documentElement.getAttribute("data-theme")') == 'dark')
-    pg.click('#btnExport'); pg.wait_for_timeout(400)
+    pg.evaluate('exportCSV()'); pg.wait_for_timeout(400)
     ctx.close()
 
     print('== Nhập tệp lỗi ==')
@@ -97,7 +101,7 @@ with sync_playwright() as p:
     pg.on('console', lambda m: errs.append('console.' + m.text) if m.type == 'error' else None)
     pg.goto(URL, wait_until='load'); pg.wait_for_timeout(1200)
     for f, code in [('/tmp/fake.xls','notzip'),('/tmp/notzip.xlsx','notzip'),('/tmp/junk.xlsx','bad'),('/tmp/noitems.xlsx','bad'),('/tmp/baddates.xlsx','dates')]:
-        pg.click('#btnImport'); pg.wait_for_timeout(250)
+        open_imp(pg, 250)
         pg.set_input_files('#impFile', f); pg.wait_for_timeout(800)
         txt = pg.inner_text('#impBody')
         has_err = pg.evaluate('!!document.querySelector("#impBody .imp-err")')
@@ -109,7 +113,7 @@ with sync_playwright() as p:
         if f.endswith('fake.xls') or f.endswith('noitems.xlsx'): pg.screenshot(path=SHOTS + ('/imp_err_%s.png' % os.path.basename(f).replace('.','_')))
         # chọn tệp lỗi xong thì chọn lại tệp đúng phải hồi phục
         pg.click('#dlgImp [data-close]'); pg.wait_for_timeout(200)
-    pg.click('#btnImport'); pg.wait_for_timeout(250)
+    open_imp(pg, 250)
     pg.set_input_files('#impFile', '/tmp/flat_oct.xlsx'); pg.wait_for_timeout(800)
     check('after errors good file preview recovers', '23,1 tr' in pg.inner_text('#impBody'))
     check('after errors save visible', pg.evaluate('document.querySelector("#impSave").hidden') is False)

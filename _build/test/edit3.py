@@ -12,6 +12,10 @@ srv = socketserver.TCPServer(('127.0.0.1', 0), Handler); port = srv.server_addre
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = 'http://127.0.0.1:%d/index.html' % port
 PASS = [0]; FAIL = []
+
+def open_imp(pg, wait=400):
+    pg.click('#periodBtn'); pg.wait_for_timeout(350)
+    pg.click('#menuImport'); pg.wait_for_timeout(wait)
 def check(name, cond, extra=''):
     if cond: PASS[0] += 1; print('  ok  ', name)
     else: FAIL.append(name + ' ' + str(extra)); print('  FAIL', name, str(extra)[:300])
@@ -141,7 +145,7 @@ with sync_playwright() as p:
     check('custom row has edited mark', pg.evaluate('document.querySelector(".lrow--custom.lrow--edited") !== null'))
 
     print('== I. Nhập lại Excel → bỏ bản sửa ==')
-    pg.click('#btnImport'); pg.wait_for_timeout(400)
+    open_imp(pg, 400)
     pg.set_input_files('#impFile', SRC_XLSX); pg.wait_for_timeout(1500)
     pg.click('#impSave'); pg.wait_for_timeout(1200)
     st = ls(pg)

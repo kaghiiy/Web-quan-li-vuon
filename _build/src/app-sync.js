@@ -14,8 +14,9 @@ var SYNC = {
   user: null, canEdit: false, denied: false,
   cfg: null, ledgerId: '', app: null, auth: null, db: null, unsub: null,
   remote: {},           /* bản trên máy chủ mà ta biết (để so khác biệt khi đẩy lên) */
+  unsubAuth: null,
   latest: {},           /* bản máy chủ mới nhất nhận được */
-  hasSnap: false, seeded: false, busy: false, dirty: false, timer: null, err: ''
+  hasSnap: false, seeded: false, busy: false, dirty: false, timer: null, retry: null, err: '', connTimer: null
 };
 
 /* ---------- Tiện ích so sánh / làm sạch dữ liệu Firestore ---------- */
@@ -61,6 +62,10 @@ function syncLoadSdk() {
     .then(function () { return syncLoadScript(base + 'firebase-auth-compat.js'); })
     .then(function () { return syncLoadScript(base + 'firebase-firestore-compat.js'); });
 }
+
+/* Đang ở chế độ chỉ xem (có sổ chung nhưng chưa đủ quyền) → chặn mọi thay đổi */
+function roBlocked() { return typeof SYNC !== 'undefined' && SYNC.mode === 'cloud' && !SYNC.canEdit; }
+function syncIsCloud() { return typeof SYNC !== 'undefined' && SYNC.mode === 'cloud'; }
 
 /* ---------- Trạng thái ---------- */
 function syncCanEdit() {
@@ -128,7 +133,6 @@ function renderSyncUI() {
   body.innerHTML = h;
 }
 function syncOnLang() { renderSyncUI(); }
-
 /* ---------- Nhận dữ liệu từ máy chủ ---------- */
 function syncAdopt(months) {
   var cur = syncNormAll(store.months);
@@ -142,22 +146,25 @@ function syncAdopt(months) {
    ngược lại → dùng số liệu trên sổ chung */
 function syncFirstSnap() {
   if (!SYNC.hasSnap || SYNC.busy) return;
+  /* Còn thay đổi chưa đẩy lên được (mạng chập chờn): giữ bản trên máy và đẩy tiếp, không lấy bản cũ trên máy chủ đè lên */
+  if (SYNC.seeded && SYNC.dirty && SYNC.canEdit) { flushPush(); return; }
   if (!SYNC.seeded) {
     if (syncServerEmpty()) {
-      if (storeHasData()) {
+      if (syncStoreHas()) {
         if (!SYNC.canEdit) return;                   /* chờ đăng nhập: giữ nguyên số liệu trên máy */
         SYNC.seeded = true; SYNC.dirty = true; flushPush(); return;
       }
     }
-    SYNC.seeded = true; syncAdopt(SYNC.latest); return;
+    SYNC.seeded = true; syncAdopt(SYNC.latest); SYNC.remote = SYNC.latest; return;
   }
   syncAdopt(SYNC.latest);
+  SYNC.remote = SYNC.latest;
 }
-function storeHasData() { return syncStoreHas(); }
 function syncOnSnap(snap) {
   var months = {};
   snap.forEach(function (d) { if (/^\d{4}-\d{2}$/.test(d.id)) months[d.id] = normMonth(d.data()); });
   SYNC.latest = months; SYNC.hasSnap = true;
+  if (SYNC.connTimer) { clearTimeout(SYNC.connTimer); SYNC.connTimer = null; }
   if (SYNC.status !== 'live') { SYNC.status = 'live'; SYNC.err = ''; }
   if (SYNC.busy) { syncState(); return; }
   syncFirstSnap();
@@ -167,6 +174,7 @@ function syncOnSnapErr(err) {
   var code = (err && err.code) ? String(err.code) : String(err || '');
   console.warn('[sync] snapshot error', code);
   SYNC.err = code;
+  if (SYNC.connTimer) { clearTimeout(SYNC.connTimer); SYNC.connTimer = null; }
   if (SYNC.status !== 'error') SYNC.status = 'error';
   syncState();
 }
@@ -189,31 +197,39 @@ function flushPush() {
   Object.keys(local).forEach(function (k) { keys[k] = 1; });
   Object.keys(remote).forEach(function (k) { keys[k] = 1; });
   var coll = SYNC.db.collection('ledgers').doc(SYNC.ledgerId).collection('months');
-  var ops = [];
+  var ops = [], pushed = {};
   Object.keys(keys).forEach(function (k) {
     var l = syncMonthHas(local[k]) ? syncClean(local[k]) : null;
     var r = remote[k] ? syncClean(normMonth(remote[k])) : null;
     if (!l && !r) return;
     if (l && r && syncKey(l) === syncKey(r)) return;
-    if (!l) { ops.push(coll.doc(k).delete()); return; }
+    if (!l) { ops.push(coll.doc(k).delete()); pushed[k] = null; return; }
     l._at = syncTs(); l._by = (SYNC.user && SYNC.user.email) || '';
     ops.push(coll.doc(k).set(l));
+    pushed[k] = normMonth(syncClean(local[k]));
   });
   if (!ops.length) { SYNC.busy = false; syncState(); return; }
   Promise.all(ops).then(function () {
     SYNC.busy = false;
-    SYNC.remote = SYNC.latest;
+    /* bản trên máy chủ bây giờ đúng bằng những gì vừa đẩy lên */
+    var merged = {};
+    Object.keys(SYNC.remote || {}).forEach(function (k) { merged[k] = normMonth(SYNC.remote[k]); });
+    Object.keys(pushed).forEach(function (k) { if (pushed[k]) merged[k] = pushed[k]; else delete merged[k]; });
+    SYNC.remote = merged;
     if (SYNC.dirty) { flushPush(); return; }
-    if (SYNC.hasSnap) syncAdopt(SYNC.latest);
     syncState();
   }).catch(function (err) {
     SYNC.busy = false; SYNC.dirty = false;
     var code = String((err && (err.code || err.message)) || err || '');
     console.warn('[sync] write failed', code);
     if (code.indexOf('permission-denied') >= 0) {
-      SYNC.denied = true;
-      if (SYNC.hasSnap) syncAdopt(SYNC.latest);
+      SYNC.denied = true; SYNC.seeded = true;
       toast(t('sync.noPerm', { email: (SYNC.user && SYNC.user.email) || '' }));
+    } else {
+      /* lỗi mạng tạm thời: giữ thay đổi trên máy, thử đẩy lại sau 4 giây (và khi có mạng lại) */
+      SYNC.dirty = true;
+      clearTimeout(SYNC.retry);
+      SYNC.retry = setTimeout(function () { SYNC.retry = null; if (SYNC.dirty) flushPush(); }, 4000);
     }
     syncState();
   });
@@ -225,7 +241,6 @@ function syncOnAuth(user) {
   if (SYNC.user && SYNC.denied) SYNC.denied = false;
   syncState();
   if (SYNC.hasSnap && !SYNC.seeded) syncFirstSnap();
-  else if (SYNC.canEdit && SYNC.hasSnap && syncServerEmpty() && !SYNC.seeded && storeHasData()) { syncFirstSnap(); }
 }
 function syncSignIn() {
   if (!SYNC.auth) return;
@@ -267,6 +282,7 @@ function syncReadCfg() {
   };
 }
 function syncInit() {
+  if (SYNC.connTimer) { clearTimeout(SYNC.connTimer); SYNC.connTimer = null; }
   var cfg = syncReadCfg();
   if (!cfg) {
     SYNC.mode = 'off'; SYNC.status = 'off';
@@ -282,9 +298,17 @@ function syncInit() {
     if (!SYNC.app) SYNC.app = firebase.initializeApp(cfg.firebase);
     SYNC.auth = firebase.auth();
     SYNC.db = firebase.firestore();
-    SYNC.auth.onAuthStateChanged(function (u) { syncOnAuth(u); });
+    if (SYNC.unsubAuth) { try { SYNC.unsubAuth(); } catch (e) { } SYNC.unsubAuth = null; }
+    SYNC.unsubAuth = SYNC.auth.onAuthStateChanged(function (u) { syncOnAuth(u); });
     if (SYNC.unsub) { try { SYNC.unsub(); } catch (e) { } SYNC.unsub = null; }
     SYNC.unsub = SYNC.db.collection('ledgers').doc(SYNC.ledgerId).collection('months').onSnapshot(syncOnSnap, syncOnSnapErr);
+    /* Không nhận được phản hồi sau 15 giây (mạng công ty chặn, khoá sai, dự án chưa tạo Firestore…) → báo mất kết nối
+       để người dùng biết đang xem bản lưu trên máy; có mạng lại sẽ tự thử lại. */
+    if (SYNC.connTimer) clearTimeout(SYNC.connTimer);
+    SYNC.connTimer = setTimeout(function () {
+      SYNC.connTimer = null;
+      if (SYNC.status === 'connecting') { SYNC.err = 'timeout'; SYNC.status = 'error'; syncState(); }
+    }, 15000);
   }).catch(function (e) {
     console.warn('[sync] init failed', e);
     SYNC.err = String((e && e.message) || e);
@@ -298,7 +322,15 @@ function bindSyncEvents() {
   var si2 = $('#roSignIn'); if (si2) si2.addEventListener('click', syncSignIn);
   var so = $('#syncSignOut'); if (so) so.addEventListener('click', syncSignOut);
   var cp = $('#syncCopy'); if (cp) cp.addEventListener('click', syncCopyLink);
-  window.addEventListener('online', function () { if (SYNC.mode === 'cloud' && SYNC.status === 'error') syncInit(); });
+  window.addEventListener('online', function () {
+    if (SYNC.mode !== 'cloud') return;
+    if (SYNC.status === 'error') syncInit();
+    else if (SYNC.dirty) { clearTimeout(SYNC.retry); flushPush(); }
+  });
+  /* Quay lại tab đang mở sau khi máy ngủ / mất mạng lâu: thử kết nối lại nếu đang lỗi */
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && SYNC.mode === 'cloud' && SYNC.status === 'error' && navigator.onLine !== false) syncInit();
+  });
 }
 function syncBoot() { bindSyncEvents(); syncInit(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncBoot); else syncBoot();

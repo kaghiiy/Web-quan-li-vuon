@@ -289,11 +289,11 @@ main{display:block}
 .heat__top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .heat__label{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:550;color:rgba(245,241,230,.82);letter-spacing:.02em;background:rgba(243,227,195,.09);border:1px solid rgba(227,198,142,.24);padding:6px 14px 6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
 .heat__label i{width:7px;height:7px;border-radius:50%;background:var(--champagne);box-shadow:0 0 0 4px rgba(227,198,142,.22);animation:orbPulse 2.4s ease-in-out infinite}
-.heat__rec{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--champagne-2);text-decoration:none;padding:6px 12px;border-radius:999px;transition:background .25s}
+.heat__rec{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color: #faf0e0de;text-decoration:none;padding:6px 12px;border-radius:999px;transition:background .25s}
 .heat__rec:hover{background:rgba(243,227,195,.12)}
 .heat__rec svg{width:15px;height:15px;transition:transform .3s var(--ease)}
 .heat__rec:hover svg{transform:translateX(3px)}
-.heat__num{font-size:clamp(44px,7.0vw,100px);font-weight:600;line-height:1;letter-spacing:-.045em;margin-top:22px;display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.heat__num{font-size:clamp(44px,7.0vw,85px);font-weight:600;line-height:1;letter-spacing:-.045em;margin-top:22px;display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 .heat__num .cur{font-size:.34em;font-weight:550;letter-spacing:0;color:var(--champagne);transform:translateY(-.55em);margin-right:2px}
 .heat__num .unit{font-size:clamp(20px,2.2vw,30px);font-weight:600;letter-spacing:-.02em;color:var(--champagne);margin-left:8px}
 .heat__num #heroVal{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -1011,6 +1011,67 @@ html[data-theme="dark"] .hl-card--accent .hl-card__k{color:#E0BC84}
 html[data-theme="dark"] .hl-card--accent .hl-card__k svg{color:#E0BC84}
 html[data-theme="dark"] .hl-card--accent .hl-card__v small{color:#D2A665}
 
+/* ============ 24. ĐỒNG BỘ & CHẾ ĐỘ CHỈ XEM ============ */
+/* Nút Đồng bộ trên thanh trên */
+.btn--sync{height:42px;padding:0 14px 0 12px;gap:8px;position:relative}
+.btn--sync .sync__dot{width:8px;height:8px;border-radius:50%;background:var(--leaf-400);flex:0 0 auto;margin-left:2px}
+html[data-theme="dark"] .btn--sync .sync__dot{background:var(--leaf-300)}
+html[data-sync="connecting"] .btn--sync .sync__dot{background:var(--gold);animation:syncPulse 1.2s ease-in-out infinite}
+html[data-sync="error"] .btn--sync .sync__dot{background:var(--danger)}
+.btn--sync[data-ro="1"]{background:var(--card);border:1px solid var(--line);color:var(--ink-2);box-shadow:none}
+html[data-theme="dark"] .btn--sync[data-ro="1"]{color:var(--ink-2)}
+@keyframes syncPulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* Thanh "chế độ chỉ xem" ngay dưới thanh trên */
+.ro-bar{background:var(--grad-accent);border-bottom:1px solid var(--accent-bd);color:var(--ink-2)}
+.ro-bar__in{max-width:var(--maxw);margin:0 auto;padding:9px var(--pad);display:flex;align-items:center;gap:9px;font-size:13px;font-weight:550;line-height:1.4}
+.ro-bar__in svg{width:16px;height:16px;flex:0 0 auto;color:var(--gold)}
+html[data-theme="dark"] .ro-bar__in svg{color:var(--champagne)}
+.ro-bar__in span{flex:1 1 auto;min-width:0}
+.ro-bar__btn{flex:0 0 auto;height:30px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:650;color:var(--leaf-700);white-space:nowrap}
+html[data-theme="dark"] .ro-bar__btn{color:var(--ink)}
+.ro-bar__btn:hover{border-color:var(--gold-2)}
+
+/* Khi chỉ xem: ẩn mọi nút thêm / sửa / xoá / nhập, khoá kéo thả tệp */
+html[data-ro="1"] #btnAdd,html[data-ro="1"] #fab,html[data-ro="1"] #btnImport,html[data-ro="1"] #btnReset,
+html[data-ro="1"] .lrow__act,html[data-ro="1"] .menu__del,html[data-ro="1"] #menuImport{display:none !important}
+html[data-ro="1"] #ledgerList{touch-action:auto}
+html[data-ro="1"] .lrow{cursor:default}
+html[data-ro="1"] .lrow__name b{white-space:normal}
+
+/* Hộp thoại Đồng bộ & chia sẻ */
+#syncBody{padding-bottom:2px}
+.sync-st{display:flex;align-items:flex-start;gap:11px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.sync-st .sync__dot{margin-top:5px;width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--leaf-400);animation:none}
+html[data-sync="connecting"] .sync-st .sync__dot{background:var(--gold);animation:syncPulse 1.2s ease-in-out infinite}
+html[data-sync="error"] .sync-st .sync__dot{background:var(--danger)}
+.sync-st b{display:block;font-size:14.5px;font-weight:650;color:var(--ink);line-height:1.3}
+.sync-st span{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.sync-acct{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.sync-acct__t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sync-acct__t small{font-size:11.5px;font-weight:650;color:var(--faint);letter-spacing:.03em}
+.sync-acct__t b{font-size:14px;font-weight:650;color:var(--ink);overflow-wrap:anywhere;line-height:1.3}
+.sync-acct__t small:last-child{font-weight:500;letter-spacing:0;font-size:12px;color:var(--muted);line-height:1.4}
+.sync-role{flex:0 0 auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--leaf-500) 13%,transparent);color:var(--leaf-600);white-space:nowrap}
+html[data-theme="dark"] .sync-role{color:var(--leaf-200)}
+.sync-role--ro{background:var(--card-3);color:var(--muted)}
+.sync-code{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding:0 2px 4px}
+#dlgSync .modal__foot{justify-content:flex-end}
+#dlgSync .modal__foot [data-close]{margin-right:auto}
+
+@media (max-width:1700px){ .btn--sync .btn__t{display:none} .btn--sync{width:42px;padding:0;justify-content:center} .btn--sync .sync__dot{position:absolute;top:7px;right:7px;margin:0;width:7px;height:7px} }
+@media (max-width:760px){
+  .btn--sync{width:38px;height:38px;border-radius:11px}
+  .btn--sync .sync__dot{top:5px;right:5px}
+  .ro-bar__in{padding:8px var(--pad);font-size:12.5px}
+  #dlgSync .modal__foot .btn{flex:1 1 auto}
+  #dlgSync .modal__foot [data-close]{flex:0 0 auto;margin-right:0}
+}
+@media (max-width:380px){
+  .btn--sync{width:36px;height:36px}
+}
+@media print{ .ro-bar,.btn--sync{display:none !important} }
+
 </style>
 </head>
 
@@ -1049,16 +1110,23 @@ html[data-theme="dark"] .hl-card--accent .hl-card__v small{color:#D2A665}
         </button>
         <div class="menu menu--lang" id="langMenu" role="menu" aria-label="Ngôn ngữ"></div>
       </div>
+      <button class="btn btn--soft btn--sync" id="btnSync" type="button" aria-label="Đồng bộ & chia sẻ sổ" title="Đồng bộ & chia sẻ sổ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/><path d="M20 20v-4h-4"/></svg><span class="btn__t" data-i18n="sync.btn">Đồng bộ</span><i class="sync__dot" aria-hidden="true"></i></button>
       <button class="icon-btn" id="btnTheme" type="button" aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối">
         <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
         <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
       </button>
-      <button class="btn btn--ghost btn--export" id="btnExport" type="button" aria-label="Tải CSV" title="Tải CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="btn.export">Tải CSV</span></button>
-      <button class="btn btn--ghost btn--import" id="btnImport" type="button" aria-label="Nhập Excel" title="Nhập Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="btn.import">Nhập Excel</span></button>
       <button class="btn btn--primary btn--add" id="btnAdd" type="button" aria-label="Thêm khoản chi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span class="btn__t" data-i18n="btn.add">Thêm khoản chi</span></button>
     </div>
   </div>
 </header>
+
+<div class="ro-bar" id="roBar" role="status" hidden>
+  <div class="ro-bar__in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span id="roTxt"></span>
+    <button type="button" class="ro-bar__btn" id="roSignIn" data-i18n="sync.signInShort" hidden>Đăng nhập</button>
+  </div>
+</div>
 
 <main id="main">
   <!-- ================= TỔNG QUAN ================= -->
@@ -1299,6 +1367,25 @@ html[data-theme="dark"] .hl-card--accent .hl-card__v small{color:#D2A665}
   </div>
 </dialog>
 
+<!-- Dialog đồng bộ & chia sẻ -->
+<dialog id="dlgSync" aria-labelledby="dlgSyncTitle">
+  <div class="modal modal--s">
+    <div class="modal__head">
+      <div><h3 id="dlgSyncTitle" data-i18n="sync.dlgTitle">Đồng bộ &amp; chia sẻ</h3><p data-i18n="sync.dlgP">Mọi người mở cùng đường link sẽ thấy cùng một sổ và cập nhật ngay khi có thay đổi. Chỉ tài khoản được cấp quyền mới sửa được.</p></div>
+      <button type="button" class="modal__x" data-close aria-label="Đóng" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="modal__body">
+      <div id="syncBody" aria-live="polite"></div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-close data-i18n="close">Đóng</button>
+      <button type="button" class="btn btn--soft" id="syncCopy" data-i18n="sync.copy">Sao chép liên kết</button>
+      <button type="button" class="btn btn--primary" id="syncSignIn" data-i18n="sync.signIn">Đăng nhập bằng Google</button>
+      <button type="button" class="btn btn--ghost" id="syncSignOut" data-i18n="sync.signOut" hidden>Đăng xuất</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAct" hidden></button></div>
 
 <script>
@@ -1324,8 +1411,6 @@ var I18N = {
     'tab.overview': 'Tổng quan',
     'tab.analysis': 'Phân tích',
     'tab.ledger': 'Sổ chi tiết',
-    'btn.import': 'Nhập Excel',
-    'btn.export': 'Tải CSV',
     'btn.add': 'Thêm khoản chi',
     'theme.toDark': 'Chuyển sang giao diện tối',
     'theme.toLight': 'Chuyển sang giao diện sáng',
@@ -1550,7 +1635,31 @@ var I18N = {
     'imp.more': '… và {n} khoản nữa',
     'imp.kindTotcong': 'Mẫu bảng công theo tuần', 'imp.kindFlat': 'Bảng chi tiêu phẳng',
     'imp.sheet': 'trang “{s}”', 'imp.rows': '{n} dòng dữ liệu',
-    'imp.busy': 'Đang đọc…'
+    'imp.busy': 'Đang đọc…',
+    'sync.btn': 'Đồng bộ', 'sync.btnTitle': 'Đồng bộ & chia sẻ sổ',
+    'sync.connecting': 'Đang kết nối…', 'sync.live': 'Đã đồng bộ', 'sync.ro': 'Chỉ xem', 'sync.error': 'Mất kết nối',
+    'sync.dlgTitle': 'Đồng bộ & chia sẻ',
+    'sync.dlgP': 'Mọi người mở cùng đường link sẽ thấy cùng một sổ và cập nhật ngay khi có thay đổi. Chỉ tài khoản được cấp quyền mới sửa được.',
+    'sync.stLive': 'Đã kết nối — số liệu dùng chung, cập nhật trực tiếp.',
+    'sync.stConnecting': 'Đang kết nối tới máy chủ…',
+    'sync.stError': 'Không kết nối được máy chủ. Trang đang hiện bản lưu trên máy này; thay đổi mới sẽ được lưu khi có mạng trở lại.',
+    'sync.account': 'Tài khoản',
+    'sync.signedInAs': 'Đăng nhập: {email}',
+    'sync.notSigned': 'Chưa đăng nhập — đang xem ở chế độ chỉ xem',
+    'sync.roleEdit': 'Có quyền sửa', 'sync.roleView': 'Chỉ xem',
+    'sync.signIn': 'Đăng nhập bằng Google', 'sync.signOut': 'Đăng xuất', 'sync.signInShort': 'Đăng nhập',
+    'sync.noPerm': 'Tài khoản {email} chưa có quyền sửa. Chỉ những email được chủ sổ thêm vào mới sửa được.',
+    'sync.copy': 'Sao chép liên kết', 'sync.copied': 'Đã sao chép liên kết — gửi cho người cần xem',
+    'sync.code': 'Mã sổ: {id}',
+    'sync.editorHint': 'Quyền sửa là danh sách email trong tệp firestore.rules (Firebase).',
+    'sync.err': 'Đăng nhập chưa thành công. Thử lại nhé.',
+    'ro.bar': 'Chế độ chỉ xem — số liệu dùng chung, cập nhật trực tiếp khi có người sửa.',
+    'ro.barNoPerm': 'Chế độ chỉ xem — tài khoản {email} chưa được cấp quyền sửa.',
+    'ro.offline': 'Không kết nối được máy chủ — đang xem bản lưu trên máy này.',
+    'edit.pCloud': 'Thay đổi được lưu vào sổ chung và cập nhật ngay vào tổng tháng {m}.',
+    'add.pCloud': 'Khoản mới được lưu vào sổ chung và cộng ngay vào tổng tháng {m}.',
+    'led.subCustomCloud': ' và {c} khoản thêm tay',
+    'delMonth.txtCloud': 'Toàn bộ {n} khoản của tháng này ({amt}) sẽ bị xoá khỏi sổ chung.'
   },
 
   en: {
@@ -1563,8 +1672,6 @@ var I18N = {
     'tab.overview': 'Overview',
     'tab.analysis': 'Analysis',
     'tab.ledger': 'Ledger',
-    'btn.import': 'Import Excel',
-    'btn.export': 'Export CSV',
     'btn.add': 'Add expense',
     'theme.toDark': 'Switch to dark mode',
     'theme.toLight': 'Switch to light mode',
@@ -1789,7 +1896,31 @@ var I18N = {
     'imp.more': '… and {n} more',
     'imp.kindTotcong': 'Weekly labour template', 'imp.kindFlat': 'Flat expense table',
     'imp.sheet': 'sheet “{s}”', 'imp.rows': '{n} data rows',
-    'imp.busy': 'Reading…'
+    'imp.busy': 'Reading…',
+    'sync.btn': 'Sync', 'sync.btnTitle': 'Sync & share the ledger',
+    'sync.connecting': 'Connecting…', 'sync.live': 'Synced', 'sync.ro': 'View only', 'sync.error': 'Offline',
+    'sync.dlgTitle': 'Sync & sharing',
+    'sync.dlgP': 'Everyone who opens the same link sees the same ledger, updated live. Only authorised accounts can edit.',
+    'sync.stLive': 'Connected — shared data, updated live.',
+    'sync.stConnecting': 'Connecting to the server…',
+    'sync.stError': 'Could not reach the server. Showing the copy saved on this device; new changes will be saved when the connection returns.',
+    'sync.account': 'Account',
+    'sync.signedInAs': 'Signed in: {email}',
+    'sync.notSigned': 'Not signed in — viewing in read-only mode',
+    'sync.roleEdit': 'Can edit', 'sync.roleView': 'View only',
+    'sync.signIn': 'Sign in with Google', 'sync.signOut': 'Sign out', 'sync.signInShort': 'Sign in',
+    'sync.noPerm': '{email} does not have edit permission. Only emails added by the ledger owner can edit.',
+    'sync.copy': 'Copy link', 'sync.copied': 'Link copied — send it to whoever needs to view',
+    'sync.code': 'Ledger code: {id}',
+    'sync.editorHint': 'Edit permission is the email list in firestore.rules (Firebase).',
+    'sync.err': 'Sign-in did not complete. Please try again.',
+    'ro.bar': 'Read-only — shared data, updated live when someone edits.',
+    'ro.barNoPerm': 'Read-only — {email} has not been granted edit permission.',
+    'ro.offline': 'Could not reach the server — showing the copy saved on this device.',
+    'edit.pCloud': 'Changes are saved to the shared ledger and update the {mon} total right away.',
+    'add.pCloud': 'The new item is saved to the shared ledger and added to the {mon} total right away.',
+    'led.subCustomCloud': ' and {c} added by hand',
+    'delMonth.txtCloud': 'All {n} expenses of this month ({amt}) will be removed from the shared ledger.'
   },
 
   zh: {
@@ -1802,8 +1933,6 @@ var I18N = {
     'tab.overview': '总览',
     'tab.analysis': '分析',
     'tab.ledger': '明细账',
-    'btn.import': '导入 Excel',
-    'btn.export': '导出 CSV',
     'btn.add': '添加支出',
     'theme.toDark': '切换到深色模式',
     'theme.toLight': '切换到浅色模式',
@@ -2028,7 +2157,31 @@ var I18N = {
     'imp.more': '……另有 {n} 笔',
     'imp.kindTotcong': '按周用工模板', 'imp.kindFlat': '普通支出表',
     'imp.sheet': '工作表“{s}”', 'imp.rows': '{n} 行数据',
-    'imp.busy': '正在读取…'
+    'imp.busy': '正在读取…',
+    'sync.btn': '同步', 'sync.btnTitle': '同步与共享账本',
+    'sync.connecting': '正在连接…', 'sync.live': '已同步', 'sync.ro': '仅查看', 'sync.error': '连接中断',
+    'sync.dlgTitle': '同步与共享',
+    'sync.dlgP': '打开同一链接的人都会看到同一本账，改动会实时更新。只有获得授权的账号才能修改。',
+    'sync.stLive': '已连接——共享数据，实时更新。',
+    'sync.stConnecting': '正在连接服务器…',
+    'sync.stError': '无法连接服务器。当前显示的是本设备保存的副本；恢复网络后新的修改会保存。',
+    'sync.account': '账号',
+    'sync.signedInAs': '已登录：{email}',
+    'sync.notSigned': '未登录——当前为仅查看模式',
+    'sync.roleEdit': '可编辑', 'sync.roleView': '仅查看',
+    'sync.signIn': '使用 Google 登录', 'sync.signOut': '退出登录', 'sync.signInShort': '登录',
+    'sync.noPerm': '账号 {email} 没有编辑权限。只有账本主人添加的邮箱才能修改。',
+    'sync.copy': '复制链接', 'sync.copied': '已复制链接——发给需要查看的人',
+    'sync.code': '账本编号：{id}',
+    'sync.editorHint': '编辑权限即 firestore.rules（Firebase）中的邮箱列表。',
+    'sync.err': '登录未完成，请重试。',
+    'ro.bar': '仅查看模式——共享数据，有人修改时实时更新。',
+    'ro.barNoPerm': '仅查看模式——账号 {email} 尚未获得编辑权限。',
+    'ro.offline': '无法连接服务器——当前显示本设备保存的副本。',
+    'edit.pCloud': '修改将保存到共享账本，并立即更新 {m}月合计。',
+    'add.pCloud': '新款项将保存到共享账本，并立即计入 {m}月合计。',
+    'led.subCustomCloud': '，{c} 笔为手动添加',
+    'delMonth.txtCloud': '本月全部 {n} 笔支出（{amt}）将从共享账本中删除。'
   }
 };
 
@@ -2473,6 +2626,18 @@ var MONTH = monthInfo(BASE_MONTH);
 
 /* ---------- Lưu trữ trên thiết bị ---------- */
 function emptyMonth() { return { custom: [], del: [], edits: {} }; }
+/* Chuẩn hoá một tháng về đúng cấu trúc lưu trữ (dùng chung cho localStorage và Firestore) */
+function normMonth(m) {
+  m = (m && typeof m === 'object') ? m : {};
+  return {
+    source: m.source || '', imported: !!m.imported, sheet: m.sheet || '', fileTotal: m.fileTotal == null ? null : m.fileTotal,
+    base: Array.isArray(m.base) ? m.base : null,
+    custom: Array.isArray(m.custom) ? m.custom : [],
+    del: Array.isArray(m.del) ? m.del : [],
+    /* edits: bản sửa đè cho khoản gốc / khoản nhập Excel — { idKhoan: {date, cat, name, qty, unit, price, amount, note} } */
+    edits: (m.edits && typeof m.edits === 'object' && !Array.isArray(m.edits)) ? m.edits : {}
+  };
+}
 function loadStore() {
   var s = { ui: { theme: 'light', lang: 'vi', month: BASE_MONTH }, months: {} };
   try {
@@ -2486,15 +2651,8 @@ function loadStore() {
       if (r.months && typeof r.months === 'object') {
         Object.keys(r.months).forEach(function (k) {
           if (!/^\d{4}-\d{2}$/.test(k)) return;
-          var m = r.months[k]; if (!m || typeof m !== 'object') return;
-          s.months[k] = {
-            source: m.source || '', imported: !!m.imported, sheet: m.sheet || '', fileTotal: m.fileTotal == null ? null : m.fileTotal,
-            base: Array.isArray(m.base) ? m.base : null,
-            custom: Array.isArray(m.custom) ? m.custom : [],
-            del: Array.isArray(m.del) ? m.del : [],
-            /* edits: bản sửa đè cho khoản gốc / khoản nhập Excel — { idKhoan: {date, cat, name, qty, unit, price, amount, note} } */
-            edits: (m.edits && typeof m.edits === 'object' && !Array.isArray(m.edits)) ? m.edits : {}
-          };
+          if (!r.months[k] || typeof r.months[k] !== 'object') return;
+          s.months[k] = normMonth(r.months[k]);
         });
       }
       /* dữ liệu bản v1 (chỉ có tháng 11): chuyển sang cấu trúc mới */
@@ -2506,8 +2664,14 @@ function loadStore() {
   return s;
 }
 var store = loadStore();
-function saveStore() {
+/* Chỉ ghi xuống thiết bị này (không đẩy lên sổ chung) */
+function saveLocal() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* không lưu được: vẫn chạy trong phiên */ }
+}
+/* Ghi xuống thiết bị + đẩy lên sổ chung nếu đang bật đồng bộ (app-sync.js) */
+function saveStore() {
+  saveLocal();
+  if (typeof syncAfterSave === 'function') syncAfterSave();
 }
 
 /* Áp bản sửa đè (nếu có) lên một khoản gốc — trả bản sao, không đụng dữ liệu gốc */
@@ -3129,7 +3293,7 @@ function fromLine(el, st, f) {
   var cnt = { base: 0, custom: 0 };
   if (st) { cnt.base = st.base.length - st.del.length; cnt.custom = st.custom.length; }
   var bPart = st && st.isBaseData ? t('led.subFrom', { b: cnt.base }) : t('led.subImported', { b: cnt.base, f: f });
-  var cPart = cnt.custom ? t('led.subCustom', { c: cnt.custom }) : '';
+  var cPart = cnt.custom ? t(syncIsCloud() ? 'led.subCustomCloud' : 'led.subCustom', { c: cnt.custom }) : '';
   el.textContent = t('led.sub', { n: countMonth(st), month: mParams(MONTH.key).month, from: bPart, custom: cPart });
 }
 function renderLedger() {
@@ -3212,8 +3376,6 @@ function renderPeriodMenu() {
   var pv = $('#periodTxt'); if (pv) pv.textContent = monLabel(MONTH.key);
   var bs = $('#brandSmall'); if (bs) bs.textContent = t('nItems', { n: C.count }) + ' · ' + fmtTr(C.total);
   var pb = $('#periodBtn'); if (pb) pb.setAttribute('aria-label', t('period.btn') + ': ' + monLabel(MONTH.key));
-  var ib = $('#btnImport'); if (ib) { ib.setAttribute('aria-label', t('btn.import')); ib.setAttribute('title', t('btn.import')); }
-  var eb = $('#btnExport'); if (eb) { eb.setAttribute('aria-label', t('btn.export') + ' — ' + monLabel(MONTH.key)); eb.setAttribute('title', t('btn.export') + ' — ' + monLabel(MONTH.key)); }
 }
 
 /* ---------- Cập nhật phần tĩnh theo ngôn ngữ/tháng (gọi sau applyI18n) ---------- */
@@ -3621,6 +3783,7 @@ function applyLang(l, opts) {
   applyI18n(document);
   renderLangMenu();
   updateThemeBtn();
+  if (typeof syncOnLang === 'function') syncOnLang();
   fillCats();
   animateNum.cur = null;
   refresh({ animate: false });
@@ -3728,6 +3891,7 @@ function findBaseItem(id) {
   return out;
 }
 function openItemDialog(id) {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   var f = $('#fAdd'), it = null, P = mParams(MONTH.key);
   if (id) { it = findItem(id); if (!it) return; }
   f.reset();
@@ -3736,7 +3900,7 @@ function openItemDialog(id) {
   pendingSrcId = it && it.src !== 'custom' ? id : null;
   prepAddDialog();
   $('#dlgAddTitle').textContent = t(it ? 'edit.title' : 'add.title');
-  var ap = $('#addP'); if (ap) ap.textContent = t(it ? 'edit.p' : 'add.p', { m: P.m, mon: P.mon, month: P.month });
+  var ap = $('#addP'); if (ap) ap.textContent = t(it ? (syncIsCloud() ? 'edit.pCloud' : 'edit.p') : (syncIsCloud() ? 'add.pCloud' : 'add.p'), { m: P.m, mon: P.mon, month: P.month });
   $('#fSave').textContent = t(it ? 'edit.save' : 'f.save');
   if (it) {
     $('#fDate').value = it.date;
@@ -3781,6 +3945,7 @@ function updatePreview() {
 }
 function submitAdd(ev) {
   if (ev) ev.preventDefault();
+  if (roBlocked()) { closeDlg($('#dlgAdd')); toast(t('ro.bar')); return; }
   clearErrors();
   var date = $('#fDate').value, cat = $('#fCat').value, name = $('#fName').value.trim();
   var qs = $('#fQty').value.trim(), q = parseQty(qs), p = parseMoney($('#fPrice').value), amt = parseMoney($('#fAmount').value);
@@ -3844,6 +4009,7 @@ function submitAdd(ev) {
 /* ---------- Xoá khoản & hoàn tác ---------- */
 var pendingDel = null;
 function askDelete(id) {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   var st = monthState(MONTH.key), it = null;
   if (st) st.custom.forEach(function (x) { if (x.id === id) it = x; });
   if (!it) return;
@@ -3853,6 +4019,7 @@ function askDelete(id) {
 }
 function doDelete() {
   if (!pendingDel) return;
+  if (roBlocked()) { pendingDel = null; closeDlg($('#dlgOk')); toast(t('ro.bar')); return; }
   var id = pendingDel, snap = cloneMonths();
   var rec = store.months[MONTH.key];
   if (rec && Array.isArray(rec.custom)) rec.custom = rec.custom.filter(function (x) { return x.id !== id; });
@@ -3864,6 +4031,7 @@ function doDelete() {
 
 /* ---------- Khôi phục số liệu gốc của tháng đang xem ---------- */
 function resetMonth() {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   var key = MONTH.key, snap = cloneMonths(), rec = store.months[key];
   if (key === BASE_MONTH) {
     delete store.months[key];                                   /* bỏ khoản thêm, khoản đã xoá và cả bản nhập đè (nếu có) */
@@ -3878,14 +4046,16 @@ function resetMonth() {
 /* ---------- Xoá một tháng khỏi sổ ---------- */
 var pendingDelMonth = null;
 function askDelMonth(key) {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   if (!key || key === BASE_MONTH || !hasMonth(key)) return;
   var tot = monthItemsTotal(key);
   pendingDelMonth = key;
   $('#dlgDelTitle').textContent = t('delMonth.title', { month: monWord(key) });
-  $('#dlgDelTxt').textContent = t('delMonth.txt', { n: tot.count, amt: fmtD(tot.total) });
+  $('#dlgDelTxt').textContent = t(syncIsCloud() ? 'delMonth.txtCloud' : 'delMonth.txt', { n: tot.count, amt: fmtD(tot.total) });
   openDlg('#dlgDelMonth');
 }
 function doDelMonth() {
+  if (roBlocked()) { pendingDelMonth = null; closeDlg($('#dlgDelMonth')); toast(t('ro.bar')); return; }
   var key = pendingDelMonth; pendingDelMonth = null;
   closeDlg($('#dlgDelMonth'));
   if (!key || key === BASE_MONTH) return;
@@ -4003,6 +4173,7 @@ function renderImport() {
   body.innerHTML = html2;
 }
 function openImport() {
+  if (roBlocked()) { toast(t('ro.bar')); return; }
   impState = { res: null, key: null, file: '', busy: false, err: null };
   renderImport();
   openDlg('#dlgImp');
@@ -4023,6 +4194,7 @@ function handleImportFile(file) {
   });
 }
 function saveImport() {
+  if (roBlocked()) { closeDlg($('#dlgImp')); toast(t('ro.bar')); return; }
   var res = impState.res; if (!res || impState.busy) return;
   var m = null; res.months.forEach(function (x) { if (x.key === impState.key) m = x; });
   if (!m) return;
@@ -4179,7 +4351,8 @@ function bindEvents() {
   $('#btnReset').addEventListener('click', resetMonth);
 
   /* nhập Excel */
-  $('#btnImport').addEventListener('click', openImport);
+  var bImp = $('#btnImport'); if (bImp) bImp.addEventListener('click', openImport);
+  var bExp = $('#btnExport'); if (bExp) bExp.addEventListener('click', exportCSV);
   $('#dlgImp').addEventListener('change', function (e) { if (e.target && e.target.id === 'impFile') handleImportFile(e.target.files && e.target.files[0]); });
   $('#dlgImp').addEventListener('click', function (e) {
     if (e.target.closest('[data-imp-clear]')) { impState = { res: null, key: null, file: '', busy: false, err: null }; renderImport(); return; }
@@ -4222,7 +4395,6 @@ function bindEvents() {
   $('#toastAct').addEventListener('click', function () { if (toastCb) { var cb = toastCb; toastCb = null; cb(); } });
 
   /* xuất CSV */
-  $('#btnExport').addEventListener('click', exportCSV);
 }
 
 function canHover(el) { try { return window.matchMedia('(hover: hover)').matches; } catch (e) { return true; } }
@@ -4248,6 +4420,343 @@ function boot() {
   animateIn(document);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+/* ============================================================
+   SỔ CHI TIÊU VƯỜN SẦU RIÊNG — v2.2
+   Phần 4: đồng bộ đám mây (Firebase Firestore + đăng nhập Google)
+   - Không điền cấu hình trong config.js → trang chạy như cũ, chỉ lưu trên thiết bị.
+   - Có cấu hình → sổ dùng chung, cập nhật trực tiếp; ai có link cũng xem được,
+     chỉ tài khoản trong danh sách (config.js + firestore.rules) mới sửa được.
+   ============================================================ */
+'use strict';
+
+var FB_VER = '13.5.1';
+var SYNC = {
+  mode: 'off',          /* 'off' = chỉ lưu trên thiết bị · 'cloud' = có sổ chung */
+  status: 'off',        /* 'off' | 'connecting' | 'live' | 'error' */
+  user: null, canEdit: false, denied: false,
+  cfg: null, ledgerId: '', app: null, auth: null, db: null, unsub: null,
+  remote: {},           /* bản trên máy chủ mà ta biết (để so khác biệt khi đẩy lên) */
+  unsubAuth: null,
+  latest: {},           /* bản máy chủ mới nhất nhận được */
+  hasSnap: false, seeded: false, busy: false, dirty: false, timer: null, retry: null, err: '', connTimer: null
+};
+
+/* ---------- Tiện ích so sánh / làm sạch dữ liệu Firestore ---------- */
+function syncNormAll(months) {
+  var out = {};
+  Object.keys(months || {}).forEach(function (k) { if (/^\d{4}-\d{2}$/.test(k) && months[k]) out[k] = normMonth(months[k]); });
+  return out;
+}
+function syncClean(v) {
+  if (v === undefined) return null;
+  if (v === null || typeof v !== 'object') return v;
+  if (Array.isArray(v)) return v.map(syncClean);
+  var o = {};
+  Object.keys(v).forEach(function (k) { if (v[k] !== undefined) o[k] = syncClean(v[k]); });
+  return o;
+}
+/* Chuỗi so sánh ổn định (khoá xếp theo thứ tự chữ cái, bỏ qua thứ tự gốc) */
+function syncKey(v) {
+  if (v === undefined || v === null) return 'null';
+  if (typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(syncKey).join(',') + ']';
+  return '{' + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ':' + syncKey(v[k]); }).join(',') + '}';
+}
+function syncMonthHas(m) { return !!(m && (Array.isArray(m.base) || (m.custom && m.custom.length) || (m.del && m.del.length) || (m.edits && Object.keys(m.edits).length))); }
+function syncStoreHas() { var l = syncNormAll(store.months); for (var k in l) if (syncMonthHas(l[k])) return true; return false; }
+function syncServerEmpty() { return Object.keys(SYNC.latest).length === 0; }
+function syncTs() { try { return firebase.firestore.FieldValue.serverTimestamp(); } catch (e) { return Date.now(); } }
+
+/* ---------- Tải SDK Firebase (chỉ khi có cấu hình; mạng lỗi thì vẫn chạy tiếp bằng bản trên máy) ---------- */
+function syncLoadScript(src) {
+  return new Promise(function (resolve, reject) {
+    var s = document.createElement('script');
+    s.src = src; s.async = false;
+    s.onload = function () { resolve(); };
+    s.onerror = function () { reject(new Error('load ' + src)); };
+    document.head.appendChild(s);
+  });
+}
+function syncLoadSdk() {
+  if (window.firebase && window.firebase.initializeApp && window.firebase.auth && window.firebase.firestore) return Promise.resolve();
+  var base = 'https://www.gstatic.com/firebasejs/' + FB_VER + '/';
+  return syncLoadScript(base + 'firebase-app-compat.js')
+    .then(function () { return syncLoadScript(base + 'firebase-auth-compat.js'); })
+    .then(function () { return syncLoadScript(base + 'firebase-firestore-compat.js'); });
+}
+
+/* Đang ở chế độ chỉ xem (có sổ chung nhưng chưa đủ quyền) → chặn mọi thay đổi */
+function roBlocked() { return typeof SYNC !== 'undefined' && SYNC.mode === 'cloud' && !SYNC.canEdit; }
+function syncIsCloud() { return typeof SYNC !== 'undefined' && SYNC.mode === 'cloud'; }
+
+/* ---------- Trạng thái ---------- */
+function syncCanEdit() {
+  if (SYNC.mode !== 'cloud' || SYNC.denied) return false;
+  if (SYNC.status !== 'live') return false;
+  var u = SYNC.user; if (!u || !u.email) return false;
+  var email = String(u.email).toLowerCase();
+  var eds = ((SYNC.cfg && SYNC.cfg.editors) || []).map(function (x) { return String(x).toLowerCase(); });
+  if (eds.length && eds.indexOf(email) < 0) return false;
+  return true;
+}
+function syncState() {
+  SYNC.canEdit = syncCanEdit();
+  var htmlEl = document.documentElement;
+  var ro = (SYNC.mode === 'cloud' && !SYNC.canEdit) ? '1' : '0';
+  if (htmlEl.getAttribute('data-ro') !== ro) htmlEl.setAttribute('data-ro', ro);
+  if (htmlEl.getAttribute('data-sync') !== SYNC.status) htmlEl.setAttribute('data-sync', SYNC.status);
+  renderSyncUI();
+}
+function syncStatusLabel() {
+  if (SYNC.status === 'live') return t('sync.live');
+  if (SYNC.status === 'connecting') return t('sync.connecting');
+  if (SYNC.status === 'error') return t('sync.error');
+  return '';
+}
+function updateRoBar() {
+  var bar = $('#roBar'); if (!bar) return;
+  var show = SYNC.mode === 'cloud' && !SYNC.canEdit && (SYNC.status === 'live' || SYNC.status === 'error');
+  if (!show) { bar.hidden = true; return; }
+  var txt;
+  if (SYNC.status === 'error') txt = t('ro.offline');
+  else if (SYNC.user) txt = t('ro.barNoPerm', { email: SYNC.user.email || '' });
+  else txt = t('ro.bar');
+  var rt = $('#roTxt'); if (rt) rt.textContent = txt;
+  var b = $('#roSignIn'); if (b) b.hidden = !(SYNC.status === 'live' && !SYNC.user);
+  bar.hidden = false;
+}
+function renderSyncUI() {
+  var btn = $('#btnSync');
+  if (btn) {
+    btn.hidden = SYNC.mode !== 'cloud';
+    var lab = t('sync.btnTitle') + (SYNC.mode === 'cloud' ? ' — ' + syncStatusLabel() : '');
+    btn.setAttribute('aria-label', lab); btn.setAttribute('title', lab);
+    btn.setAttribute('data-ro', (SYNC.mode === 'cloud' && !SYNC.canEdit) ? '1' : '0');
+  }
+  updateRoBar();
+  var body = $('#syncBody');
+  if (!body) return;
+  var si = $('#syncSignIn'); if (si) si.hidden = !(SYNC.mode === 'cloud' && !SYNC.user);
+  var so = $('#syncSignOut'); if (so) so.hidden = !(SYNC.mode === 'cloud' && !!SYNC.user);
+  var cp = $('#syncCopy'); if (cp) cp.hidden = (SYNC.mode !== 'cloud') || location.protocol === 'file:';
+  if (SYNC.mode !== 'cloud') { body.innerHTML = ''; return; }
+  var desc = SYNC.status === 'connecting' ? t('sync.stConnecting') : (SYNC.status === 'error' ? t('sync.stError') : t('sync.stLive'));
+  var h = '<div class="sync-st"><i class="sync__dot" aria-hidden="true"></i><div><b>' + esc(syncStatusLabel()) + '</b><span>' + esc(desc) + '</span></div></div>';
+  h += '<div class="sync-acct"><div class="sync-acct__t"><small>' + esc(t('sync.account')) + '</small>';
+  if (SYNC.user) {
+    var em = SYNC.user.email || '';
+    h += '<b>' + esc(em) + '</b><small>' + esc(SYNC.canEdit ? t('sync.editorHint') : t('sync.noPerm', { email: em })) + '</small></div>' +
+      '<span class="sync-role' + (SYNC.canEdit ? '' : ' sync-role--ro') + '">' + esc(SYNC.canEdit ? t('sync.roleEdit') : t('sync.roleView')) + '</span></div>';
+  } else {
+    h += '<b>' + esc(t('sync.notSigned')) + '</b></div>' +
+      '<span class="sync-role sync-role--ro">' + esc(t('sync.roleView')) + '</span></div>';
+  }
+  h += '<p class="sync-code">' + esc(t('sync.code', { id: SYNC.ledgerId })) + '</p>';
+  body.innerHTML = h;
+}
+function syncOnLang() { renderSyncUI(); }
+/* ---------- Nhận dữ liệu từ máy chủ ---------- */
+function syncAdopt(months) {
+  var cur = syncNormAll(store.months);
+  if (syncKey(cur) === syncKey(months)) return;
+  store.months = JSON.parse(JSON.stringify(months));
+  saveLocal();
+  if (!hasMonth(MONTH.key)) { MONTH = monthInfo(BASE_MONTH); store.ui.month = BASE_MONTH; saveLocal(); }
+  refresh({ animate: false });
+}
+/* Quyết định lần đầu: sổ chung còn trống mà máy này có số liệu (và có quyền sửa) → đưa số liệu lên;
+   ngược lại → dùng số liệu trên sổ chung */
+function syncFirstSnap() {
+  if (!SYNC.hasSnap || SYNC.busy) return;
+  /* Còn thay đổi chưa đẩy lên được (mạng chập chờn): giữ bản trên máy và đẩy tiếp, không lấy bản cũ trên máy chủ đè lên */
+  if (SYNC.seeded && SYNC.dirty && SYNC.canEdit) { flushPush(); return; }
+  if (!SYNC.seeded) {
+    if (syncServerEmpty()) {
+      if (syncStoreHas()) {
+        if (!SYNC.canEdit) return;                   /* chờ đăng nhập: giữ nguyên số liệu trên máy */
+        SYNC.seeded = true; SYNC.dirty = true; flushPush(); return;
+      }
+    }
+    SYNC.seeded = true; syncAdopt(SYNC.latest); SYNC.remote = SYNC.latest; return;
+  }
+  syncAdopt(SYNC.latest);
+  SYNC.remote = SYNC.latest;
+}
+function syncOnSnap(snap) {
+  var months = {};
+  snap.forEach(function (d) { if (/^\d{4}-\d{2}$/.test(d.id)) months[d.id] = normMonth(d.data()); });
+  SYNC.latest = months; SYNC.hasSnap = true;
+  if (SYNC.connTimer) { clearTimeout(SYNC.connTimer); SYNC.connTimer = null; }
+  if (SYNC.status !== 'live') { SYNC.status = 'live'; SYNC.err = ''; }
+  if (SYNC.busy) { syncState(); return; }
+  syncFirstSnap();
+  syncState();
+}
+function syncOnSnapErr(err) {
+  var code = (err && err.code) ? String(err.code) : String(err || '');
+  console.warn('[sync] snapshot error', code);
+  SYNC.err = code;
+  if (SYNC.connTimer) { clearTimeout(SYNC.connTimer); SYNC.connTimer = null; }
+  if (SYNC.status !== 'error') SYNC.status = 'error';
+  syncState();
+}
+
+/* ---------- Đẩy thay đổi trên máy lên sổ chung ---------- */
+function syncAfterSave() {
+  if (SYNC.mode !== 'cloud' || SYNC.status !== 'live' || !SYNC.canEdit || !SYNC.db) return;
+  SYNC.dirty = true;
+  clearTimeout(SYNC.timer);
+  SYNC.timer = setTimeout(flushPush, 0);
+}
+function flushPush() {
+  clearTimeout(SYNC.timer); SYNC.timer = null;
+  if (SYNC.mode !== 'cloud' || SYNC.status !== 'live' || !SYNC.canEdit || !SYNC.db) { SYNC.dirty = false; return; }
+  if (SYNC.busy) return;
+  if (!SYNC.dirty) return;
+  SYNC.dirty = false; SYNC.busy = true;
+  var local = syncNormAll(store.months), remote = SYNC.remote || {};
+  var keys = {};
+  Object.keys(local).forEach(function (k) { keys[k] = 1; });
+  Object.keys(remote).forEach(function (k) { keys[k] = 1; });
+  var coll = SYNC.db.collection('ledgers').doc(SYNC.ledgerId).collection('months');
+  var ops = [], pushed = {};
+  Object.keys(keys).forEach(function (k) {
+    var l = syncMonthHas(local[k]) ? syncClean(local[k]) : null;
+    var r = remote[k] ? syncClean(normMonth(remote[k])) : null;
+    if (!l && !r) return;
+    if (l && r && syncKey(l) === syncKey(r)) return;
+    if (!l) { ops.push(coll.doc(k).delete()); pushed[k] = null; return; }
+    l._at = syncTs(); l._by = (SYNC.user && SYNC.user.email) || '';
+    ops.push(coll.doc(k).set(l));
+    pushed[k] = normMonth(syncClean(local[k]));
+  });
+  if (!ops.length) { SYNC.busy = false; syncState(); return; }
+  Promise.all(ops).then(function () {
+    SYNC.busy = false;
+    /* bản trên máy chủ bây giờ đúng bằng những gì vừa đẩy lên */
+    var merged = {};
+    Object.keys(SYNC.remote || {}).forEach(function (k) { merged[k] = normMonth(SYNC.remote[k]); });
+    Object.keys(pushed).forEach(function (k) { if (pushed[k]) merged[k] = pushed[k]; else delete merged[k]; });
+    SYNC.remote = merged;
+    if (SYNC.dirty) { flushPush(); return; }
+    syncState();
+  }).catch(function (err) {
+    SYNC.busy = false; SYNC.dirty = false;
+    var code = String((err && (err.code || err.message)) || err || '');
+    console.warn('[sync] write failed', code);
+    if (code.indexOf('permission-denied') >= 0) {
+      SYNC.denied = true; SYNC.seeded = true;
+      toast(t('sync.noPerm', { email: (SYNC.user && SYNC.user.email) || '' }));
+    } else {
+      /* lỗi mạng tạm thời: giữ thay đổi trên máy, thử đẩy lại sau 4 giây (và khi có mạng lại) */
+      SYNC.dirty = true;
+      clearTimeout(SYNC.retry);
+      SYNC.retry = setTimeout(function () { SYNC.retry = null; if (SYNC.dirty) flushPush(); }, 4000);
+    }
+    syncState();
+  });
+}
+
+/* ---------- Đăng nhập / đăng xuất ---------- */
+function syncOnAuth(user) {
+  SYNC.user = user || null;
+  if (SYNC.user && SYNC.denied) SYNC.denied = false;
+  syncState();
+  if (SYNC.hasSnap && !SYNC.seeded) syncFirstSnap();
+}
+function syncSignIn() {
+  if (!SYNC.auth) return;
+  try {
+    var provider = new firebase.auth.GoogleAuthProvider();
+    var pr = SYNC.auth.signInWithPopup(provider);
+    if (pr && pr.catch) pr.catch(function (err) {
+      var code = (err && err.code) || '';
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/cancelled-popup-request') {
+        try { SYNC.auth.signInWithRedirect(provider); } catch (e) { toast(t('sync.err')); }
+      } else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/user-cancelled') { console.warn('[sync] signIn', code); toast(t('sync.err')); }
+    });
+  } catch (e) { toast(t('sync.err')); }
+}
+function syncSignOut() { if (SYNC.auth) { try { SYNC.auth.signOut(); } catch (e) { } } }
+function syncCopyLink() {
+  var url = location.href.split('#')[0];
+  var done = function () { toast(t('sync.copied')); };
+  var fallback = function () {
+    try {
+      var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+    } catch (e) { toast(url); }
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+    else fallback();
+  } catch (e) { fallback(); }
+}
+
+/* ---------- Khởi động ---------- */
+function syncReadCfg() {
+  var c = window.SYNC_CONFIG;
+  if (!c || !c.firebase || !c.firebase.apiKey || !c.firebase.projectId || !c.firebase.appId) return null;
+  return {
+    firebase: c.firebase,
+    ledgerId: String(c.ledgerId || 'vuon-sau-rieng').replace(/[^A-Za-z0-9_-]/g, '-') || 'vuon-sau-rieng',
+    editors: Array.isArray(c.editors) ? c.editors : []
+  };
+}
+function syncInit() {
+  if (SYNC.connTimer) { clearTimeout(SYNC.connTimer); SYNC.connTimer = null; }
+  var cfg = syncReadCfg();
+  if (!cfg) {
+    SYNC.mode = 'off'; SYNC.status = 'off';
+    renderSyncUI();
+    return;
+  }
+  SYNC.mode = 'cloud'; SYNC.cfg = cfg; SYNC.ledgerId = cfg.ledgerId;
+  SYNC.status = 'connecting'; SYNC.err = '';
+  SYNC.seeded = false; SYNC.hasSnap = false; SYNC.busy = false; SYNC.dirty = false;
+  syncState();
+  syncLoadSdk().then(function () {
+    if (!window.firebase || !window.firebase.initializeApp) throw new Error('firebase missing');
+    if (!SYNC.app) SYNC.app = firebase.initializeApp(cfg.firebase);
+    SYNC.auth = firebase.auth();
+    SYNC.db = firebase.firestore();
+    if (SYNC.unsubAuth) { try { SYNC.unsubAuth(); } catch (e) { } SYNC.unsubAuth = null; }
+    SYNC.unsubAuth = SYNC.auth.onAuthStateChanged(function (u) { syncOnAuth(u); });
+    if (SYNC.unsub) { try { SYNC.unsub(); } catch (e) { } SYNC.unsub = null; }
+    SYNC.unsub = SYNC.db.collection('ledgers').doc(SYNC.ledgerId).collection('months').onSnapshot(syncOnSnap, syncOnSnapErr);
+    /* Không nhận được phản hồi sau 15 giây (mạng công ty chặn, khoá sai, dự án chưa tạo Firestore…) → báo mất kết nối
+       để người dùng biết đang xem bản lưu trên máy; có mạng lại sẽ tự thử lại. */
+    if (SYNC.connTimer) clearTimeout(SYNC.connTimer);
+    SYNC.connTimer = setTimeout(function () {
+      SYNC.connTimer = null;
+      if (SYNC.status === 'connecting') { SYNC.err = 'timeout'; SYNC.status = 'error'; syncState(); }
+    }, 15000);
+  }).catch(function (e) {
+    console.warn('[sync] init failed', e);
+    SYNC.err = String((e && e.message) || e);
+    SYNC.status = 'error';
+    syncState();
+  });
+}
+function bindSyncEvents() {
+  var btn = $('#btnSync'); if (btn) btn.addEventListener('click', function () { renderSyncUI(); openDlg('#dlgSync'); });
+  var si = $('#syncSignIn'); if (si) si.addEventListener('click', syncSignIn);
+  var si2 = $('#roSignIn'); if (si2) si2.addEventListener('click', syncSignIn);
+  var so = $('#syncSignOut'); if (so) so.addEventListener('click', syncSignOut);
+  var cp = $('#syncCopy'); if (cp) cp.addEventListener('click', syncCopyLink);
+  window.addEventListener('online', function () {
+    if (SYNC.mode !== 'cloud') return;
+    if (SYNC.status === 'error') syncInit();
+    else if (SYNC.dirty) { clearTimeout(SYNC.retry); flushPush(); }
+  });
+  /* Quay lại tab đang mở sau khi máy ngủ / mất mạng lâu: thử kết nối lại nếu đang lỗi */
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && SYNC.mode === 'cloud' && SYNC.status === 'error' && navigator.onLine !== false) syncInit();
+  });
+}
+function syncBoot() { bindSyncEvents(); syncInit(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncBoot); else syncBoot();
 
 </script>
 </body>

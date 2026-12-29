@@ -14,6 +14,10 @@ srv = socketserver.TCPServer(('127.0.0.1', 0), Handler); port = srv.server_addre
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = 'http://127.0.0.1:%d/index.html' % port
 PASS = [0]; FAIL = []
+
+def open_imp(pg, wait=400):
+    pg.click('#periodBtn'); pg.wait_for_timeout(350)
+    pg.click('#menuImport'); pg.wait_for_timeout(wait)
 def check(name, cond, extra=''):
     if cond: PASS[0] += 1; print('  ok  ', name)
     else: FAIL.append(name + ' ' + str(extra)); print('  FAIL', name, str(extra)[:300])
@@ -98,7 +102,7 @@ with sync_playwright() as p:
     check('back to vi', pg.inner_text('#tab-overview') == 'Tổng quan')
 
     print('== D. Nhập Excel: đè tháng 11 gốc ==')
-    pg.click('#btnImport'); pg.wait_for_timeout(500)
+    open_imp(pg, 500)
     check('dlgImp open', pg.evaluate('document.querySelector("#dlgImp").open') is True)
     pg.screenshot(path=SHOTS + '/t_imp_step1.png')
     pg.set_input_files('#impFile', SRC_XLSX); pg.wait_for_timeout(1500)
@@ -119,7 +123,7 @@ with sync_playwright() as p:
     check('ledger rows 63', pg.eval_on_selector_all('.lrow', 'e=>e.length') == 63)
 
     print('== E. Nhập thêm tháng 10 (flat_oct) ==')
-    pg.click('#btnImport'); pg.wait_for_timeout(400)
+    open_imp(pg, 400)
     pg.set_input_files('#impFile', FLAT_OCT); pg.wait_for_timeout(1200)
     itxt = pg.inner_text('#impBody')
     check('flat oct preview', '23,1 tr' in itxt or '23,10 tr' in itxt, itxt[:400].replace('\n',' '))
@@ -139,16 +143,17 @@ with sync_playwright() as p:
     check('back nov', re.sub(r'[^\d]','', pg.inner_text('#heroVal')) == '465863000')
 
     print('== F. flat_en nhiều tháng ==')
-    pg.click('#btnImport'); pg.wait_for_timeout(400)
+    open_imp(pg, 400)
     pg.set_input_files('#impFile', FLAT_EN); pg.wait_for_timeout(1200)
     itxt = pg.inner_text('#impBody')
-    check('multi-month seg shown', pg.eval_on_selector_all('#impBody [data-imp-month]', 'e=>e.length') == 2, itxt[:300].replace('\n',' '))
-    pg.screenshot(path=SHOTS + '/t_imp_multi.png')
     mk = pg.eval_on_selector_all('#impBody [data-imp-month]', 'es=>es.map(e=>e.getAttribute("data-imp-month"))')
+    # tệp mẫu có 3 tháng (2026-08, 2026-09, 2026-10); sổ đã có tháng 11 và tháng 10
+    check('multi-month seg shown', mk == ['2026-08', '2026-09', '2026-10'], itxt[:300].replace('\n',' '))
+    pg.screenshot(path=SHOTS + '/t_imp_multi.png')
     print('   months:', mk)
-    if len(mk) == 2:
+    if len(mk) == 3:
         pg.click('#impBody [data-imp-month="%s"]' % mk[1]); pg.wait_for_timeout(400)
-        check('preview switches', True)
+        check('preview switches', pg.evaluate('''Array.from(document.querySelectorAll("#impBody [data-imp-month]")).filter(function(b){return b.classList.contains("is-on");}).map(function(b){return b.getAttribute("data-imp-month");}).join(",") === "2026-09"'''))
     pg.click('#impSave'); pg.wait_for_timeout(1200)
     print('   after multi save period:', pg.inner_text('#periodTxt'))
 
@@ -195,7 +200,7 @@ with sync_playwright() as p:
 
     print('== I. CSV ==')
     with pg.expect_download() as dl:
-        pg.click('#btnExport')
+        pg.evaluate('exportCSV()')
     d = dl.value
     check('csv filename', d.suggested_filename.startswith('so-chi-tieu-vuon-2026-11') and d.suggested_filename.endswith('.csv'), d.suggested_filename)
     path = d.path()
