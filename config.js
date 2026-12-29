@@ -11,10 +11,10 @@ window.FONTS_KIT = "";   /* Mã bộ chữ Adobe Fonts (Neue Haas Grotesk) — v
 ---------------------------------------------------------------------------- */
 window.SYNC_CONFIG = {
   firebase: {
-    apiKey: "",                        /* ví dụ: "AIzaSy…" — trong Firebase Console: ⚙ Project settings → General → Your apps → SDK setup */
-    authDomain: "",                    /* ví dụ: "vuon-sau-rieng.firebaseapp.com" */
-    projectId: "",                     /* ví dụ: "vuon-sau-rieng" */
-    appId: ""                          /* ví dụ: "1:1234567890:web:abcdef123456" */
+    apiKey: "",                        /* ví dụ: "AIzaSyCvE2nml4aqrk0G4tfiM35WvkB1PxB_fA8" — trong Firebase Console: ⚙ Project settings → General → Your apps → SDK setup */
+    authDomain: "",                    /* ví dụ: "web-quan-li-vuon-d9203.firebaseapp.com" */
+    projectId: "",                     /* ví dụ: "web-quan-li-vuon-d9203" */
+    appId: ""                          /* ví dụ: "1:252465312857:web:faf7407be9c22f0fdd2d48" */
   },
 
   /* Tên sổ (một dòng, không dấu, chỉ chữ/số/gạch). Mọi tệp trên cùng một Firebase project
@@ -27,6 +27,6 @@ window.SYNC_CONFIG = {
      Hãy điền y hệt các email đó vào cả hai nơi. Để trống [] thì trang coi mọi tài khoản đã đăng nhập là được sửa,
      nhưng máy chủ vẫn từ chối nếu email không có trong firestore.rules. */
   editors: [
-    /* "ten.ban@gmail.com", */
+    /* "vhuy4213@gmail.com", "vhuy42132@gmail.com", */
   ]
 };
