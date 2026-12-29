@@ -27,6 +27,7 @@ window.SYNC_CONFIG = {
      Hãy điền y hệt các email đó vào cả hai nơi. Để trống [] thì trang coi mọi tài khoản đã đăng nhập là được sửa,
      nhưng máy chủ vẫn từ chối nếu email không có trong firestore.rules. */
   editors: [
-    /* "vhuy4213@gmail.com", "vhuy42132@gmail.com", */
+    /* "vhuy4213@gmail.com", 
+    "vhuy42132@gmail.com", */
   ]
 };
