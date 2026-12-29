@@ -19,7 +19,7 @@ service cloud.firestore {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in [
-             'ten.ban@gmail.com'        // ← thay bằng email Google của người được sửa (mỗi email một dòng, có dấu phẩy)
+             'vhuy4213@gmail.com', 'vhuy42132@gmail.com'        // ← thay bằng email Google của người được sửa (mỗi email một dòng, có dấu phẩy)
            ];
     }
 
